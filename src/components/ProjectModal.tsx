@@ -68,7 +68,7 @@ export function ProjectModal({
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: 'spring', stiffness: 300, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-[24px] border border-blue-500/35 bg-[#0c1320] p-6 sm:p-8 shadow-[0_0_80px_rgba(0,102,255,0.3)]"
+            className="glass-panel relative w-full max-w-lg rounded-[24px] border border-blue-500/35 p-6 sm:p-8 shadow-[0_0_80px_rgba(0,102,255,0.2)]"
           >
             <button
               onClick={onClose}

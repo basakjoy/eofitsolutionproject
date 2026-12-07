@@ -22,7 +22,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#000000] text-white selection:bg-blue-600/40 selection:text-white">
+    <div className="light-site relative min-h-screen bg-white text-slate-900 selection:bg-blue-600/20 selection:text-blue-900">
       <AmbientBackground />
 
       <div className="relative z-10">

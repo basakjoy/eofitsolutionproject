@@ -48,10 +48,10 @@ export function PortfolioSection({ onOpenModal }: PortfolioSectionProps) {
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
                   whileHover={{ x: 4 }}
                   onClick={() => setActiveId(item.id)}
-                  className={`relative w-full text-left rounded-2xl border p-5 transition-colors duration-200 cursor-pointer ${
+                  className={`relative w-full text-left rounded-2xl border p-5 backdrop-blur-xl shadow-lg shadow-slate-900/5 transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? 'border-blue-500/50 bg-[#141d2e]'
-                      : 'border-white/[0.07] bg-[#0d0d0f] hover:border-white/15 hover:bg-[#161920]'
+                      ? 'border-blue-500/50 bg-blue-50/75'
+                      : 'border-slate-200 bg-white/65 hover:border-slate-300 hover:bg-slate-50/80'
                   }`}
                 >
                   {isActive && (
@@ -93,7 +93,7 @@ export function PortfolioSection({ onOpenModal }: PortfolioSectionProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -14, scale: 0.985 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative h-full overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-br ${activeItem.accentColor} p-7 sm:p-9 flex flex-col justify-between`}
+                className={`relative h-full overflow-hidden rounded-[24px] border border-white/60 bg-gradient-to-br ${activeItem.accentColor} p-7 sm:p-9 backdrop-blur-xl shadow-xl shadow-slate-900/5 flex flex-col justify-between`}
               >
                 <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-600/25 blur-3xl" />
 

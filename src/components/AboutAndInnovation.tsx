@@ -99,7 +99,7 @@ const SLIDES: Slide[] = [
 const N = SLIDES.length;
 const STEP_DEG = 38; // angular gap between neighbouring slides
 const PERIOD = N * STEP_DEG; // full wrap length of the carousel
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 1000;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 
@@ -179,8 +179,8 @@ function ArcItem({ slide, index, angle, radius, size, cy, isActive, onSelect }: 
       whileTap={{ scale: 0.94 }}
       className={`absolute left-0 top-0 flex cursor-pointer items-center justify-center rounded-2xl border transition-[border-color,box-shadow,background] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
         isActive
-          ? 'border-blue-400/80 bg-gradient-to-b from-[#132444] to-[#08101e] shadow-[0_0_36px_rgba(0,102,255,0.55)]'
-          : 'border-white/10 bg-gradient-to-b from-[#121c2d] to-[#080d16] shadow-[0_0_20px_rgba(0,102,255,0.18)] hover:border-blue-400/40'
+          ? 'border-blue-400/80 bg-gradient-to-b from-blue-50 to-white shadow-[0_0_36px_rgba(0,102,255,0.2)]'
+          : 'border-slate-200 bg-gradient-to-b from-slate-50 to-white shadow-[0_0_20px_rgba(0,102,255,0.1)] hover:border-blue-400/40'
       }`}
     >
       <Icon className={isActive ? 'h-6 w-6 text-[#93c5fd]' : 'h-5 w-5 text-[#60a5fa]'} />
@@ -475,7 +475,7 @@ export function AboutAndInnovation({ onOpenModal }: AboutAndInnovationProps) {
                       <motion.span
                         animate={{
                           width: i === active ? 22 : 6,
-                          backgroundColor: i === active ? '#60a5fa' : 'rgba(255,255,255,0.25)',
+                          backgroundColor: i === active ? '#60a5fa' : 'rgba(15,23,42,0.22)',
                         }}
                         transition={{ type: 'spring', stiffness: 300, damping: 24 }}
                         className="block h-1.5 rounded-full group-focus-visible:ring-2 group-focus-visible:ring-blue-400"

@@ -96,6 +96,8 @@ export function AmbientBackground() {
 interface SectionBackgroundProps {
   src: string;
   opacityClass?: string;
+  overlayClassName?: string;
+  edgeFadeClassName?: string;
 }
 
 /**
@@ -104,6 +106,8 @@ interface SectionBackgroundProps {
 export function SectionBackground({
   src,
   opacityClass = 'opacity-55',
+  overlayClassName = 'bg-white/95',
+  edgeFadeClassName = 'bg-gradient-to-b from-white/70 via-transparent to-white/70',
 }: SectionBackgroundProps) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -115,8 +119,8 @@ export function SectionBackground({
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
         className={`h-full w-full object-cover ${opacityClass}`}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/20 to-black/85" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/35" />
+      <div className={`absolute inset-0 ${overlayClassName}`} />
+      <div className={`absolute inset-0 ${edgeFadeClassName}`} />
     </div>
   );
 }

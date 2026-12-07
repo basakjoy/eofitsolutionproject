@@ -60,18 +60,18 @@
   --radius-largecards: 24px;
 
   /* Surfaces */
-  --surface-void: #000000;
-  --surface-carbon: #0d0d0f;
-  --surface-graphite: #232529;
-  --surface-slate: #2b2f33;
+  --surface-void: #ffffff;
+  --surface-carbon: #ffffff;
+  --surface-graphite: #f8fafc;
+  --surface-slate: #f1f5f9;
 
   /* Brand & Semantic Aliases (EOF IT Solution Logo Palette) */
   --bg-base: var(--surface-void);
   --bg-elevated: var(--surface-carbon);
   --surface: var(--surface-carbon);
   --surface-hover: var(--surface-graphite);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-accent: rgba(37, 137, 255, 0.45);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(37, 137, 255, 0.35);
 
   --accent-500: #0066ff;
   --accent-400: #2589ff;
@@ -79,9 +79,9 @@
   --accent-900: #071a3d;
   --accent-glow: rgba(0, 102, 255, 0.35);
 
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.68);
-  --text-muted: rgba(255, 255, 255, 0.44);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
 
   --radius-card: var(--radius-largecards);
   --radius-pill: var(--radius-pills);
@@ -90,7 +90,7 @@
 
 @layer base {
   html {
-    background-color: var(--surface-void);
+    background-color: #ffffff;
     color: var(--text-primary);
     font-family: var(--font-monument);
     -webkit-font-smoothing: antialiased;
@@ -98,13 +98,13 @@
   }
 
   body {
-    background-color: var(--surface-void);
+    background-color: #ffffff;
     color: var(--text-primary);
     overflow-x: hidden;
   }
 }
 
-/* Atmospheric Blue & Carbon Backgrounds matching EOF IT Solution Logo */
+/* Soft blue atmosphere for the light EOF IT Solution theme */
 .hero-arc-glow {
   background: radial-gradient(
     ellipse 80% 55% at 50% 100%,
@@ -127,9 +127,9 @@
 .section-wash {
   background: linear-gradient(
     180deg,
-    var(--surface-void) 0%,
-    #06132b 50%,
-    var(--surface-void) 100%
+    #ffffff 0%,
+    #f8fbff 50%,
+    #ffffff 100%
   );
 }
 
@@ -143,31 +143,56 @@
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(239, 246, 255, 0.62)
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .surface-card {
-  background-color: var(--surface-carbon);
-  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(239, 246, 255, 0.62)
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius-largecards);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition: border-color 250ms ease-out, background-color 250ms ease-out,
     box-shadow 250ms ease-out;
 }
 
 .surface-card:hover {
-  background-color: var(--surface-graphite);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(239, 246, 255, 0.76)
+  );
   border-color: rgba(96, 165, 250, 0.32);
   box-shadow: 0 12px 40px rgba(0, 102, 255, 0.14);
 }
 
 .surface-card-featured {
-  background-color: var(--surface-carbon);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.86),
+    rgba(219, 234, 254, 0.66)
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-largecards);
-  box-shadow: 0 0 60px rgba(0, 102, 255, 0.18);
+  box-shadow: 0 12px 40px rgba(0, 102, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: border-color 250ms ease-out, box-shadow 250ms ease-out;
 }
 
@@ -192,10 +217,14 @@
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius-buttons);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: background-color 200ms ease-out, border-color 200ms ease-out;
 }
 
@@ -210,8 +239,10 @@
   gap: 8px;
   padding: 6px 14px;
   border: 1px solid var(--border-accent);
-  background: rgba(0, 102, 255, 0.12);
-  color: var(--accent-300);
+  background: rgba(219, 234, 254, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #0066cc;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   letter-spacing: var(--tracking-caption);
@@ -238,4 +269,51 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.light-site {
+  color: #0f172a;
+}
+
+.light-site [class~="text-white"] {
+  color: #0f172a !important;
+}
+
+.light-site [class*="text-white/"] {
+  color: #475569 !important;
+}
+
+.light-site [class*="hover:text-white"]:hover {
+  color: #0f172a !important;
+}
+
+.light-site [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+.light-site [class*="bg-[#0"] {
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.light-site [class~="bg-[#0066ff]"] {
+  background-color: #0066ff !important;
+}
+
+.light-site [class~="bg-black/40"] {
+  background-color: rgba(248, 250, 252, 0.9) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.light-site [class*="bg-white/["] {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.light-site .btn-primary,
+.light-site [class*="bg-blue-"][class*="text-white"],
+.light-site [class*="bg-gradient-to-br"][class*="text-white"] {
+  color: #ffffff !important;
 }

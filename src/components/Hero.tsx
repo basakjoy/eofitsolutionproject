@@ -79,7 +79,7 @@ const pill: Variants = {
 /* ---------- Headline helper ---------- */
 
 const SHIMMER_GRADIENT =
-  'linear-gradient(100deg, #ffffff 0%, #bfdbfe 30%, #60a5fa 50%, #bfdbfe 70%, #ffffff 100%)';
+  'linear-gradient(100deg, #1d4ed8 0%, #2563eb 30%, #60a5fa 50%, #2563eb 70%, #1d4ed8 100%)';
 
 function HeadlineWords({
   text,
@@ -193,7 +193,12 @@ export function Hero({ onOpenModal }: HeroProps) {
         className="relative overflow-hidden pt-32 pb-28 md:pt-44 md:pb-40"
       >
         <motion.div style={{ y: bgY }} className="absolute inset-0" aria-hidden="true">
-          <SectionBackground src="/backgrounds/bg-4.jpg" opacityClass="opacity-80" />
+          <SectionBackground
+            src="/backgrounds/intro-background.jpg"
+            opacityClass="opacity-90"
+            overlayClassName="bg-white/35"
+            edgeFadeClassName="bg-gradient-to-b from-white/55 via-white/10 to-white/55"
+          />
         </motion.div>
 
         {/* Decorative layers: hidden from assistive tech */}

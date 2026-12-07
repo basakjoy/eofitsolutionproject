@@ -43,7 +43,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'Fast, conversion-engineered websites, SaaS dashboards, and e-commerce platforms built with modern frameworks.',
     deliverables: ['React / Next.js', 'Custom APIs', '99+ Lighthouse'],
     metric: 'Sub-1s Load',
-    gradient: 'from-blue-600/30 via-sky-900/20 to-transparent',
+    gradient: 'from-blue-100/70 via-sky-50/60 to-transparent',
   },
   {
     id: 'app-dev',
@@ -53,7 +53,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'Native-feel iOS and Android applications engineered for smooth 60fps UX, offline sync, and scalable backends.',
     deliverables: ['iOS & Android', 'React Native / Flutter', 'App Store Launch'],
     metric: '4.9★ UX Standard',
-    gradient: 'from-sky-500/30 via-blue-900/20 to-transparent',
+    gradient: 'from-sky-100/70 via-blue-50/60 to-transparent',
   },
   {
     id: 'video-editing',
@@ -63,7 +63,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'High-retention Reels, YouTube edits, SaaS product demos, and motion graphics crafted to stop the scroll.',
     deliverables: ['4K Color & Sound', 'Motion Graphics', 'Short-Form Hooks'],
     metric: '3.2x Avg. Watch Time',
-    gradient: 'from-cyan-500/25 via-blue-900/20 to-transparent',
+    gradient: 'from-cyan-100/70 via-blue-50/60 to-transparent',
   },
   {
     id: 'seo',
@@ -73,7 +73,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'Full-stack search optimization: site architecture, schema, high-intent content clusters, and authority link building.',
     deliverables: ['Technical Audits', 'Keyword Clusters', 'Core Web Vitals'],
     metric: '+240% Organic Traffic',
-    gradient: 'from-indigo-600/30 via-blue-950/25 to-transparent',
+    gradient: 'from-indigo-100/70 via-blue-50/60 to-transparent',
   },
   {
     id: 'digital-marketing',
@@ -83,7 +83,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'Data-backed Meta, Google, and YouTube ad campaigns paired with high-converting funnels and lifecycle automation.',
     deliverables: ['Meta & Google Ads', 'Funnel CRO', 'ROAS Tracking'],
     metric: '4.6x Avg. ROAS',
-    gradient: 'from-blue-500/25 via-indigo-950/25 to-transparent',
+    gradient: 'from-blue-100/70 via-indigo-50/60 to-transparent',
   },
   {
     id: 'brand-systems',
@@ -93,7 +93,7 @@ export const SERVICE_LIST: ServiceItem[] = [
       'Cohesive design systems, interactive prototypes, and visual identities that make every touchpoint feel unmistakable.',
     deliverables: ['Figma Systems', 'Interactive Prototypes', 'Brand Guidelines'],
     metric: '2x Faster Handoff',
-    gradient: 'from-sky-600/25 via-slate-900/25 to-transparent',
+    gradient: 'from-sky-100/70 via-slate-50/60 to-transparent',
   },
 ];
 
@@ -112,7 +112,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: 'Launch Timeline', value: '5 Weeks' },
     ],
     tags: ['React', 'TypeScript', 'Edge API', 'Motion UI'],
-    accentColor: 'from-blue-600/35 via-sky-950/60 to-[#080d16]',
+    accentColor: 'from-blue-50/85 via-sky-50/65 to-white/55',
   },
   {
     id: 'pulse-app',
@@ -128,7 +128,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: 'Crash-Free', value: '99.94%' },
     ],
     tags: ['React Native', 'iOS & Android', 'Realtime Sync', 'Stripe'],
-    accentColor: 'from-sky-600/35 via-blue-950/55 to-[#080d16]',
+    accentColor: 'from-sky-50/85 via-blue-50/65 to-white/55',
   },
   {
     id: 'launch-video',
@@ -144,7 +144,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: 'Turnaround', value: '10 Days' },
     ],
     tags: ['4K Grade', 'After Effects', 'Sound Design', 'Ad Hooks'],
-    accentColor: 'from-cyan-600/30 via-blue-950/60 to-[#080d16]',
+    accentColor: 'from-cyan-50/85 via-blue-50/65 to-white/55',
   },
   {
     id: 'apex-seo-ads',
@@ -160,7 +160,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: 'CAC Reduction', value: '-38%' },
     ],
     tags: ['Technical SEO', 'Google Ads', 'Meta Ads', 'CRO'],
-    accentColor: 'from-blue-500/35 via-indigo-950/60 to-[#080d16]',
+    accentColor: 'from-blue-50/85 via-indigo-50/65 to-white/55',
   },
 ];
 

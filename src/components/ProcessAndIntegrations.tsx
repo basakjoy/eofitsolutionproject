@@ -45,6 +45,13 @@ const PROCESS_STEPS = [
   },
 ];
 
+const CLIENT_PORTRAITS = [
+  '/clients/client-1.jpg',
+  '/clients/client-2.jpg',
+  '/clients/client-3.jpg',
+  '/clients/client-4.jpg',
+];
+
 export function ProcessAndIntegrations({
   onOpenModal,
 }: ProcessAndIntegrationsProps) {
@@ -66,8 +73,8 @@ export function ProcessAndIntegrations({
         </motion.div>
 
         <div className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#060a12] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#060a12] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" />
 
           <div className="animate-marquee gap-4 py-2">
             {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
@@ -135,17 +142,23 @@ export function ProcessAndIntegrations({
             className="mt-14 rounded-[24px] border border-blue-500/35 bg-[#0d0d0f]/95 p-8 sm:p-10 shadow-[0_0_60px_rgba(0,102,255,0.2)] flex flex-col md:flex-row items-center justify-between gap-8"
           >
             <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-              <div className="flex -space-x-3">
-                {['MV', 'ER', 'DC', 'SJ'].map((initials, idx) => (
+            <div className="flex -space-x-3">
+              {CLIENT_PORTRAITS.map((src, idx) => (
                   <motion.div
-                    key={initials}
+                  key={src}
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.07 }}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#0d0d0f] bg-gradient-to-br from-[#2589ff] to-[#071a3d] text-xs font-semibold text-white"
+                  className="h-11 w-11 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm"
                   >
-                    {initials}
+                  <img
+                    src={src}
+                    alt="Illustrative client portrait"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
                   </motion.div>
                 ))}
               </div>
