@@ -1,0 +1,181 @@
+import { Compass, Hammer, Rocket, Star, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { SpotlightCard, SectionBackground } from './MotionPrimitives';
+
+interface ProcessAndIntegrationsProps {
+  onOpenModal: (preselectedService?: string) => void;
+}
+
+const STACK_ITEMS = [
+  'React & Next.js',
+  'TypeScript',
+  'React Native',
+  'Flutter',
+  'Node.js',
+  'Premiere Pro',
+  'After Effects',
+  'DaVinci Resolve',
+  'Google Analytics 4',
+  'Semrush & Ahrefs',
+  'Meta Ads Manager',
+  'Google Ads',
+];
+
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    Icon: Compass,
+    title: 'Discover & Strategize',
+    description:
+      'We audit your product, competitors, search landscape, and creative hooks to map a clear 90-day execution blueprint.',
+  },
+  {
+    step: '02',
+    Icon: Hammer,
+    title: 'Build, Edit & Launch',
+    description:
+      'Our engineers, mobile devs, and video editors ship weekly milestones—clean code, 4K edits, and conversion-ready landing pages.',
+  },
+  {
+    step: '03',
+    Icon: Rocket,
+    title: 'Scale & Optimize',
+    description:
+      'We compound results with technical SEO, A/B testing, and data-backed paid campaigns tuned for maximum ROAS.',
+  },
+];
+
+export function ProcessAndIntegrations({
+  onOpenModal,
+}: ProcessAndIntegrationsProps) {
+  return (
+    <>
+      {/* Tech Stack & Platforms Marquee */}
+      <section className="relative overflow-hidden py-20 border-y border-white/[0.06] bg-[#060a12]">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto max-w-[1200px] px-6 text-center mb-10"
+        >
+          <span className="eyebrow-pill mb-4">Modern Stack</span>
+          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            Powered by Industry-Leading Tools &amp; Platforms
+          </h2>
+        </motion.div>
+
+        <div className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#060a12] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#060a12] to-transparent" />
+
+          <div className="animate-marquee gap-4 py-2">
+            {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
+              <div
+                key={`${item}-${idx}`}
+                className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#0d0d0f] px-5 py-2.5 text-sm font-medium text-white/80 whitespace-nowrap"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#2589ff]" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3-Step Process */}
+      <section id="process" className="relative overflow-hidden py-24 md:py-32">
+        <SectionBackground src="/backgrounds/bg-2.jpg" opacityClass="opacity-50" />
+        <div className="relative z-10 mx-auto max-w-[1200px] px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <span className="eyebrow-pill mb-4">Our Process</span>
+            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-[44px] md:leading-[1.15]">
+              From Concept to Compounding Growth
+            </h2>
+            <p className="mt-4 text-base text-white/65">
+              A transparent, sprint-based workflow designed to eliminate bottlenecks
+              and get your brand to market faster.
+            </p>
+          </motion.div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {PROCESS_STEPS.map(({ step, Icon, title, description }, idx) => (
+              <SpotlightCard key={step} className="p-7" delay={idx * 0.08}>
+                <div className="flex items-center justify-between mb-6">
+                  <motion.div
+                    whileHover={{ rotate: 8, scale: 1.08 }}
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-400/35 bg-blue-500/15"
+                  >
+                    <Icon className="h-5 w-5 text-[#60a5fa]" />
+                  </motion.div>
+                  <span className="text-xs font-semibold tracking-widest text-white/35">
+                    STEP {step}
+                  </span>
+                </div>
+                <h3 className="text-xl font-semibold text-white">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/60">
+                  {description}
+                </p>
+              </SpotlightCard>
+            ))}
+          </div>
+
+          {/* Launch Banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="mt-14 rounded-[24px] border border-blue-500/35 bg-[#0d0d0f]/95 p-8 sm:p-10 shadow-[0_0_60px_rgba(0,102,255,0.2)] flex flex-col md:flex-row items-center justify-between gap-8"
+          >
+            <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+              <div className="flex -space-x-3">
+                {['MV', 'ER', 'DC', 'SJ'].map((initials, idx) => (
+                  <motion.div
+                    key={initials}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.07 }}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#0d0d0f] bg-gradient-to-br from-[#2589ff] to-[#071a3d] text-xs font-semibold text-white"
+                  >
+                    {initials}
+                  </motion.div>
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center justify-center sm:justify-start gap-1 text-amber-400 mb-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
+                  ))}
+                  <span className="ml-1.5 text-xs font-medium text-white/75">
+                    4.9/5 across 40+ client launches
+                  </span>
+                </div>
+                <h3 className="text-xl font-semibold text-white">
+                  Ready to launch your next web, app, or growth sprint?
+                </h3>
+              </div>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => onOpenModal()}
+              className="btn-primary shrink-0 inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium cursor-pointer"
+            >
+              Get a Free Proposal
+              <ArrowRight className="h-4 w-4" />
+            </motion.button>
+          </motion.div>
+        </div>
+      </section>
+    </>
+  );
+}
