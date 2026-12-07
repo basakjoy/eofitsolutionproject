@@ -7,18 +7,18 @@ interface ProcessAndIntegrationsProps {
 }
 
 const STACK_ITEMS = [
-  'React & Next.js',
-  'TypeScript',
-  'React Native',
-  'Flutter',
-  'Node.js',
-  'Premiere Pro',
-  'After Effects',
-  'DaVinci Resolve',
-  'Google Analytics 4',
-  'Semrush & Ahrefs',
-  'Meta Ads Manager',
-  'Google Ads',
+  { label: 'React & Next.js', image: '/stack/react-nextjs.jpg' },
+  { label: 'TypeScript', image: '/stack/typescript.jpg' },
+  { label: 'React Native', image: '/stack/react-native.jpg' },
+  { label: 'Flutter', image: '/stack/flutter.jpg' },
+  { label: 'Node.js', image: '/stack/nodejs.jpg' },
+  { label: 'Premiere Pro', image: '/stack/premiere-pro.jpg' },
+  { label: 'After Effects', image: '/stack/after-effects.jpg' },
+  { label: 'DaVinci Resolve', image: '/stack/davinci-resolve.jpg' },
+  { label: 'Google Analytics 4', image: '/stack/google-analytics.jpg' },
+  { label: 'Semrush & Ahrefs', image: '/stack/seo-tools.jpg' },
+  { label: 'Meta Ads Manager', image: '/stack/meta-ads.jpg' },
+  { label: 'Google Ads', image: '/stack/google-ads.jpg' },
 ];
 
 const PROCESS_STEPS = [
@@ -79,11 +79,23 @@ export function ProcessAndIntegrations({
           <div className="animate-marquee gap-4 py-2">
             {[...STACK_ITEMS, ...STACK_ITEMS].map((item, idx) => (
               <div
-                key={`${item}-${idx}`}
-                className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#0d0d0f] px-5 py-2.5 text-sm font-medium text-white/80 whitespace-nowrap"
+                key={`${item.label}-${idx}`}
+                className="relative flex h-24 w-48 shrink-0 items-end overflow-hidden rounded-2xl border border-white/70 shadow-md shadow-slate-900/10"
               >
-                <span className="h-2 w-2 rounded-full bg-[#2589ff]" />
-                {item}
+                <img
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/20 to-transparent"
+                />
+                <span className="relative z-10 mb-2 ml-2 rounded-full border border-white/80 bg-white/80 px-3 py-1 text-xs font-medium text-slate-900 backdrop-blur-md">
+                  {item.label}
+                </span>
               </div>
             ))}
           </div>

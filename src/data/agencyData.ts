@@ -6,6 +6,8 @@ export interface ServiceItem {
   deliverables: string[];
   metric: string;
   gradient: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface PortfolioItem {
@@ -44,6 +46,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['React / Next.js', 'Custom APIs', '99+ Lighthouse'],
     metric: 'Sub-1s Load',
     gradient: 'from-blue-100/70 via-sky-50/60 to-transparent',
+    image: '/services/web-development.jpg',
+    imageAlt: 'Laptop displaying a web development workspace',
   },
   {
     id: 'app-dev',
@@ -54,6 +58,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['iOS & Android', 'React Native / Flutter', 'App Store Launch'],
     metric: '4.9★ UX Standard',
     gradient: 'from-sky-100/70 via-blue-50/60 to-transparent',
+    image: '/services/app-development.jpg',
+    imageAlt: 'Person using a smartphone app',
   },
   {
     id: 'video-editing',
@@ -64,6 +70,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['4K Color & Sound', 'Motion Graphics', 'Short-Form Hooks'],
     metric: '3.2x Avg. Watch Time',
     gradient: 'from-cyan-100/70 via-blue-50/60 to-transparent',
+    image: '/services/video-editing.jpg',
+    imageAlt: 'Video editing timeline on a monitor',
   },
   {
     id: 'seo',
@@ -74,6 +82,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['Technical Audits', 'Keyword Clusters', 'Core Web Vitals'],
     metric: '+240% Organic Traffic',
     gradient: 'from-indigo-100/70 via-blue-50/60 to-transparent',
+    image: '/services/seo.jpg',
+    imageAlt: 'Website analytics dashboard on a laptop',
   },
   {
     id: 'digital-marketing',
@@ -84,6 +94,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['Meta & Google Ads', 'Funnel CRO', 'ROAS Tracking'],
     metric: '4.6x Avg. ROAS',
     gradient: 'from-blue-100/70 via-indigo-50/60 to-transparent',
+    image: '/services/digital-marketing.jpg',
+    imageAlt: 'Team planning a marketing campaign',
   },
   {
     id: 'brand-systems',
@@ -94,6 +106,8 @@ export const SERVICE_LIST: ServiceItem[] = [
     deliverables: ['Figma Systems', 'Interactive Prototypes', 'Brand Guidelines'],
     metric: '2x Faster Handoff',
     gradient: 'from-sky-100/70 via-slate-50/60 to-transparent',
+    image: '/services/brand-systems.jpg',
+    imageAlt: 'Designer working on a digital interface',
   },
 ];
 

@@ -194,7 +194,7 @@ export function Hero({ onOpenModal }: HeroProps) {
       >
         <motion.div style={{ y: bgY }} className="absolute inset-0" aria-hidden="true">
           <SectionBackground
-            src="/backgrounds/intro-background.jpg"
+            src="/backgrounds/hero-mountains.jpg"
             opacityClass="opacity-90"
             overlayClassName="bg-white/35"
             edgeFadeClassName="bg-gradient-to-b from-white/55 via-white/10 to-white/55"
