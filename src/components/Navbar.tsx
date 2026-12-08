@@ -1,9 +1,24 @@
-import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  LayoutGrid,
+  Menu,
+  MessageCircle,
+  Route,
+  Star,
+  X,
+} from 'lucide-react';
 import {
   motion,
   AnimatePresence,
   useScroll,
+  useSpring,
   useMotionValueEvent,
   useReducedMotion,
   type Variants,
@@ -14,30 +29,46 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Process', href: '#process' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Services', href: '#services', Icon: LayoutGrid },
+  { label: 'Work', href: '#work', Icon: Briefcase },
+  { label: 'Process', href: '#process', Icon: Route },
+  { label: 'Reviews', href: '#reviews', Icon: Star },
+  { label: 'FAQ', href: '#faq', Icon: MessageCircle },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const SPRING = { type: 'spring', stiffness: 380, damping: 34 } as const;
 
-const drawerVariants: Variants = {
-  hidden: { opacity: 0, y: -12, scale: 0.98 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.28, ease: EASE, staggerChildren: 0.05, delayChildren: 0.08 },
-  },
-  exit: { opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } },
+const listVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } },
 };
 
-const drawerItem: Variants = {
-  hidden: { opacity: 0, x: -10 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.3, ease: EASE } },
+const itemVariants: Variants = {
+  hidden: { opacity: 0, x: 24 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.35, ease: EASE } },
 };
+
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa]';
+
+const cta = `group relative inline-flex cursor-pointer items-center justify-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full bg-[#2569ff] font-semibold text-white shadow-[0_6px_24px_rgba(37,105,255,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors hover:bg-[#3d7bff] ${focusRing}`;
+
+function Brand({ onClick }: { onClick?: () => void }) {
+  return (
+    <a
+      href="#"
+      onClick={onClick}
+      aria-label="EOF IT Solution home"
+      className={`group flex shrink-0 items-center gap-2.5 rounded-full ${focusRing}`}
+    >
+      <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white p-1 ring-1 ring-white/30 transition-[rotate,scale] duration-300 group-hover:-rotate-6 group-hover:scale-105">
+        <img src="/logo.jpg" alt="" className="h-full w-full object-contain" />
+      </span>
+      
+    </a>
+  );
+}
 
 export function Navbar({ onOpenModal }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,8 +77,11 @@ export function Navbar({ onOpenModal }: NavbarProps) {
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const reduce = useReducedMotion();
 
-  /* "scrolled" state */
-  const { scrollY } = useScroll();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24));
 
   /* Highlight the link of the section currently in view */
@@ -73,179 +107,249 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     };
   }, []);
 
-  /* Close mobile menu with Escape; lock body scroll while open */
+  /* While the sidebar is open: lock scroll, Escape closes, focus moves in */
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false);
+    const toggle = toggleRef.current;
+    const onKey = (e: KeyboardEvent) =>
+      e.key === 'Escape' && setMobileOpen(false);
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onResize = () => desktop.matches && setMobileOpen(false);
     window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onResize);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    closeRef.current?.focus({ preventScroll: true });
     return () => {
       window.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onResize);
       document.body.style.overflow = prev;
+      toggle?.focus({ preventScroll: true });
     };
   }, [mobileOpen]);
 
+  /* Keep Tab inside the open sidebar */
+  const trapFocus = (e: ReactKeyboardEvent<HTMLElement>) => {
+    if (e.key !== 'Tab') return;
+    const items = e.currentTarget.querySelectorAll<HTMLElement>('a, button');
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const close = () => setMobileOpen(false);
   const pillTarget = hovered ?? activeHref;
 
   return (
-    <header
-      className={`site-dark-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] px-3 pt-1.5 backdrop-blur-xl transition-colors duration-300 sm:px-5 ${
-        scrolled ? 'bg-[#030914]/95 shadow-[0_8px_28px_rgba(0,0,0,0.2)]' : 'bg-[#030914]/85'
-      }`}
-    >
-      <motion.div
-        initial={{ y: -40, opacity: 0 }}
+    <>
+      <motion.header
+        layoutRoot
+        initial={reduce ? false : { y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="relative mx-auto max-w-[1200px]"
+        transition={{ duration: 0.6, ease: EASE }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
       >
-        <div className="relative">
-          <div
-            className="relative flex h-12 items-center justify-between gap-4 px-3 pl-3 pr-3 md:pl-3 md:pr-2.5"
+        <div
+          className={`pointer-events-auto relative mx-auto flex h-14 items-center justify-between gap-3 overflow-hidden rounded-full border pl-2 pr-2 backdrop-blur-xl backdrop-saturate-150 transition-[max-width,background-color,border-color,box-shadow] duration-500 ease-out ${
+            scrolled
+              ? 'max-w-[980px] border-white/15 bg-[#050d22]/95 shadow-[0_16px_44px_-12px_rgba(2,10,34,0.65),inset_0_1px_0_rgba(255,255,255,0.1)]'
+              : 'max-w-[1200px] border-white/10 bg-[#050d22]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+          }`}
+        >
+          <Brand />
+
+          {/* Desktop nav */}
+          <nav
+            className="hidden items-center gap-0.5 md:flex"
+            aria-label="Main"
+            onMouseLeave={() => setHovered(null)}
           >
-            {/* Brand */}
-            <a href="#" className="group flex shrink-0 items-center gap-3" aria-label="EOF IT Solution home">
-              <motion.div
-                whileHover={reduce ? undefined : { scale: 1.06, rotate: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 shadow-[0_0_22px_rgba(0,102,255,0.45)] ring-1 ring-white/30"
-              >
-                <img src="/logo.jpg" alt="" className="h-full w-full object-contain" />
-              </motion.div>
-              <span className="hidden whitespace-nowrap text-sm font-semibold tracking-tight text-white sm:block">
-                EOF <span className="font-normal text-white/60">IT Solution</span>
-              </span>
-            </a>
-
-            {/* Desktop nav */}
-            <nav
-              className="hidden shrink-0 items-center gap-0.5 sm:flex lg:gap-1"
-              aria-label="Main"
-              onMouseLeave={() => setHovered(null)}
-            >
-              {NAV_LINKS.map((link) => {
-                const isTarget = pillTarget === link.href;
-                const isActive = activeHref === link.href;
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onMouseEnter={() => setHovered(link.href)}
-                    onFocus={() => setHovered(link.href)}
-                    onBlur={() => setHovered(null)}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`relative whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] lg:px-4 lg:text-[13px] ${
-                      isTarget ? 'text-white' : 'text-white/60'
-                    }`}
-                  >
-                    {isTarget && (
-                      <motion.span
-                        layoutId="nav-glass-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
-                      />
-                    )}
-                    <span className="relative z-10">{link.label}</span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-dot"
-                        className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#60a5fa] shadow-[0_0_8px_#60a5fa]"
-                      />
-                    )}
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Desktop CTA */}
-            <div className="hidden shrink-0 items-center sm:flex">
-              <motion.button
-                whileHover={reduce ? undefined : { scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onOpenModal()}
-                className="btn-primary group relative inline-flex cursor-pointer items-center gap-1.5 overflow-hidden !rounded-full whitespace-nowrap px-3 py-2 text-[11px] font-medium shadow-[0_0_24px_rgba(0,102,255,0.45)] lg:px-6 lg:py-2.5 lg:text-[13px]"
-              >
-                {/* Shine sweep on hover */}
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-[400%]"
-                />
-                <span className="relative whitespace-nowrap">Start a Project</span>
-                <ArrowUpRight className="relative h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </motion.button>
-            </div>
-
-            {/* Mobile toggle */}
-            <button
-              onClick={() => setMobileOpen((o) => !o)}
-              className="cursor-pointer rounded-full border border-white/10 bg-white/[0.06] p-2.5 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] sm:hidden"
-              aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={mobileOpen ? 'x' : 'menu'}
-                  initial={{ rotate: -80, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 80, opacity: 0 }}
-                  transition={{ duration: 0.16 }}
-                  className="block"
+            {NAV_LINKS.map((link) => {
+              const isTarget = pillTarget === link.href;
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onMouseEnter={() => setHovered(link.href)}
+                  onFocus={() => setHovered(link.href)}
+                  onBlur={() => setHovered(null)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors lg:px-4 ${focusRing} ${
+                    isTarget || isActive ? 'text-white' : 'text-white/65'
+                  }`}
                 >
-                  {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                </motion.span>
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
+                  {isTarget && (
+                    <motion.span
+                      layoutId="nav-glass-pill"
+                      transition={reduce ? { duration: 0 } : SPRING}
+                      className="absolute inset-0 rounded-full border border-[#9dbcff]/20 bg-[#3b78ff]/20"
+                    />
+                  )}
+                  <span className="relative">{link.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-dot"
+                      className="absolute inset-x-0 bottom-1 mx-auto h-1 w-1 rounded-full bg-[#8fb4ff] shadow-[0_0_8px_#60a5fa]"
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Mobile drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-nav"
-              variants={drawerVariants}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-              className="relative mt-2 overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c12]/70 p-3 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:hidden"
+          <div className="hidden shrink-0 md:block">
+            <motion.button
+              type="button"
+              whileHover={reduce ? undefined : { scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => onOpenModal()}
+              className={`${cta} h-10 px-4 text-[13px] lg:px-5`}
             >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.08] to-transparent"
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-[400%]"
               />
-              <div className="relative flex flex-col">
-                {NAV_LINKS.map((link) => (
-                  <motion.a
-                    key={link.href}
-                    variants={drawerItem}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-[15px] font-medium transition-colors hover:bg-white/[0.07] hover:text-white ${
-                      activeHref === link.href ? 'bg-white/[0.06] text-white' : 'text-white/70'
-                    }`}
-                  >
-                    {link.label}
-                    <ArrowUpRight className="h-4 w-4 text-white/30" />
-                  </motion.a>
-                ))}
-                <motion.button
-                  variants={drawerItem}
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenModal();
-                  }}
-                  className="btn-primary mt-2 inline-flex cursor-pointer items-center justify-center gap-1.5 !rounded-full px-6 py-3.5 text-sm font-medium"
+              <span className="relative">Start a Project</span>
+              <ArrowUpRight className="relative h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </motion.button>
+          </div>
+
+          {/* Phone: open sidebar */}
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.07] text-white transition-transform active:scale-90 md:hidden ${focusRing}`}
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+
+          {/* Reading progress */}
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleX: progress }}
+            className="absolute inset-x-7 bottom-0 h-px origin-left bg-gradient-to-r from-[#2569ff] to-[#c2f6ff]"
+          />
+        </div>
+      </motion.header>
+
+      {/* Phone sidebar. Kept outside <header> so it can fill the screen. */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-[60] md:hidden">
+            <motion.div
+              aria-hidden="true"
+              onClick={close}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="absolute inset-0 bg-[#01040d]/65 backdrop-blur-sm"
+            />
+
+            <motion.aside
+              id="mobile-nav"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              onKeyDown={trapFocus}
+              initial={reduce ? { opacity: 0 } : { x: '100%' }}
+              animate={reduce ? { opacity: 1 } : { x: 0 }}
+              exit={reduce ? { opacity: 0 } : { x: '100%' }}
+              transition={reduce ? { duration: 0.15 } : SPRING}
+              // Swipe right to close
+              drag={reduce ? false : 'x'}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={{ left: 0, right: 0.7 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.x > 90 || info.velocity.x > 500) close();
+              }}
+              className="absolute inset-y-0 right-0 flex w-[min(84vw,340px)] flex-col overflow-y-auto overscroll-contain rounded-l-[28px] border-l border-[#9dbcff]/20 bg-[linear-gradient(165deg,#0b1f4d_0%,#050d22_45%,#020611_100%)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 text-white shadow-[-24px_0_60px_rgba(0,0,0,0.5)]"
+            >
+              <div className="flex items-center justify-between">
+                <Brand onClick={close} />
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={close}
+                  aria-label="Close navigation"
+                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.07] transition-transform active:scale-90 ${focusRing}`}
                 >
-                  Start a Project
-                  <ArrowUpRight className="h-4 w-4" />
-                </motion.button>
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </header>
+
+              <motion.nav
+                aria-label="Mobile"
+                variants={listVariants}
+                initial="hidden"
+                animate="show"
+                className="mt-7 flex flex-col gap-1.5"
+              >
+                {NAV_LINKS.map(({ label, href, Icon }) => {
+                  const isActive = activeHref === href;
+                  return (
+                    <motion.a
+                      key={href}
+                      variants={itemVariants}
+                      href={href}
+                      onClick={close}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`flex items-center gap-3 rounded-2xl border p-2 pr-4 text-base font-medium transition-colors active:bg-white/10 ${focusRing} ${
+                        isActive
+                          ? 'border-[#9dbcff]/30 bg-[#3b78ff]/20 text-white'
+                          : 'border-transparent text-white/75'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                          isActive ? 'bg-[#2569ff]' : 'bg-white/[0.07]'
+                        }`}
+                      >
+                        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                      </span>
+                      <span className="flex-1">{label}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-white/35"
+                        aria-hidden="true"
+                      />
+                    </motion.a>
+                  );
+                })}
+              </motion.nav>
+
+              <div className="mt-auto pt-6">
+                <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-4">
+                  <p className="text-sm leading-6 text-white/70">
+                    Have an idea? Let’s build it together.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      close();
+                      onOpenModal();
+                    }}
+                    className={`${cta} mt-3 h-12 w-full text-sm`}
+                  >
+                    Start a Project
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

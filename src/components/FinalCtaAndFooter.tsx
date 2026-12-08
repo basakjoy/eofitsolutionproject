@@ -15,8 +15,8 @@ interface FinalCtaAndFooterProps {
 }
 
 const SOCIAL_LINKS = [
-  { label: 'Instagram', href: '', Icon: Instagram },
-  { label: 'Facebook', href: '', Icon: Facebook },
+  { label: 'Instagram', href: 'https://www.instagram.com/eofitsolution1', Icon: Instagram },
+  { label: 'Facebook', href: 'https://www.facebook.com/eofitsolution1', Icon: Facebook },
   { label: 'LinkedIn', href: '', Icon: Linkedin },
   { label: 'YouTube', href: '', Icon: Youtube },
 ];

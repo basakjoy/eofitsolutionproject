@@ -1,13 +1,19 @@
-import { useEffect, useRef, useState, type FocusEvent } from 'react';
-import { ArrowUpRight, Code2, Sparkles } from 'lucide-react';
 import {
-  animate,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
+import { ArrowUpRight, Code2, RotateCcw } from 'lucide-react';
+import {
   motion,
+  useAnimationFrame,
   useInView,
   useMotionValue,
   useReducedMotion,
+  useScroll,
+  useSpring,
   useTransform,
-  type AnimationPlaybackControls,
   type MotionValue,
 } from 'framer-motion';
 
@@ -59,88 +65,106 @@ const HERO_SERVICES = [
   },
 ] as const;
 
-const ORBIT_ITEMS = HERO_SERVICES.flatMap((item) => [item, item]);
-const ORBIT_ANGLES = [-90, -60, -30, 0, 30, 60, 115, 145, 180, 215, 245, 280];
+// Two of each service, evenly spaced, so the ring never bunches up.
+const ORBIT_ITEMS = [...HERO_SERVICES, ...HERO_SERVICES];
+const ORBIT_STEP = 360 / ORBIT_ITEMS.length;
+const ORBIT_SPEED = 2.4; // degrees per second
+
+const SPRING = { type: 'spring', stiffness: 300, damping: 22 } as const;
 
 type HeroService = (typeof HERO_SERVICES)[number];
+
+const slug = (label: string) => label.toLowerCase().replace(/[^a-z]+/g, '-');
 
 interface OrbitCardProps {
   item: HeroService;
   angle: number;
+  index: number;
   phase: MotionValue<number>;
-  interactive: boolean;
+  active: boolean;
+  dimmed: boolean;
+  focusable: boolean;
   reduceMotion: boolean;
+  onActive: (service: string | null) => void;
   onSelect: HeroProps['onOpenModal'];
 }
 
 function OrbitCard({
   item,
   angle,
+  index,
   phase,
-  interactive,
+  active,
+  dimmed,
+  focusable,
   reduceMotion,
+  onActive,
   onSelect,
 }: OrbitCardProps) {
   const radians = useTransform(
     phase,
     (offset) => ((angle + offset) * Math.PI) / 180,
   );
-  const left = useTransform(
-    radians,
-    (value) => `${50 + Math.cos(value) * 43}%`,
-  );
-  const top = useTransform(
-    radians,
-    (value) => `${50 + Math.sin(value) * 43}%`,
-  );
-  const tilt = Math.max(-22, Math.min(22, (angle + 90) * 0.16));
+  // The layer is as big as the orbit area, so % transforms trace the ellipse
+  // on the GPU without recalculating layout every frame.
+  const x = useTransform(radians, (v) => `${Math.cos(v) * 44}%`);
+  const y = useTransform(radians, (v) => `${Math.sin(v) * 43}%`);
+  const rotate = useTransform(radians, (v) => Math.cos(v) * 16);
 
   return (
     <motion.div
-      aria-hidden={!interactive}
-      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-      style={{ left, top }}
+      aria-hidden={!focusable}
+      style={{ x, y }}
+      className={`pointer-events-none absolute inset-0 ${active ? 'z-10' : ''}`}
     >
-      {interactive ? (
-        <motion.button
-          type="button"
-          aria-label={`Learn about ${item.service}`}
-          onClick={() => onSelect(item.service)}
-          whileHover={reduceMotion ? undefined : { scale: 1.08, y: -4 }}
-          whileTap={{ scale: 0.95 }}
-          style={{ rotate: `${tilt}deg` }}
-          className="pointer-events-auto group relative h-[84px] w-[84px] cursor-pointer overflow-hidden rounded-[24px] border border-white/15 bg-[#111623] p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.5)] transition-[border-color,box-shadow] hover:border-blue-300/70 hover:shadow-[0_0_30px_rgba(64,126,255,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 xl:h-[100px] xl:w-[100px]"
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...SPRING, delay: reduceMotion ? 0 : 0.25 + index * 0.05 }}
         >
-          <span className="block h-full w-full overflow-hidden rounded-[18px]">
+          <motion.button
+            type="button"
+            tabIndex={focusable ? 0 : -1}
+            aria-label={`Learn about ${item.service}`}
+            onClick={() => onSelect(item.service)}
+            onPointerEnter={(e) =>
+              e.pointerType === 'mouse' && onActive(item.service)
+            }
+            onPointerLeave={() => onActive(null)}
+            onFocus={() => onActive(item.service)}
+            onBlur={() => onActive(null)}
+            animate={{ scale: active ? 1.16 : 1 }}
+            whileTap={{ scale: 0.94 }}
+            transition={SPRING}
+            style={{ rotate }}
+            className={`group pointer-events-auto block h-[80px] w-[80px] cursor-pointer rounded-[24px] border bg-[#111623] p-1.5 transition-[border-color,box-shadow,opacity] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 xl:h-[96px] xl:w-[96px] ${
+              active
+                ? 'border-blue-300/80 shadow-[0_0_36px_rgba(64,126,255,0.55)]'
+                : 'border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
+            } ${dimmed ? 'opacity-45' : 'opacity-100'}`}
+          >
             <img
               src={item.image}
               alt=""
-              loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover brightness-[0.78] transition duration-300 group-hover:brightness-100"
+              draggable={false}
+              className={`h-full w-full rounded-[18px] object-cover transition-[filter] duration-300 ${
+                active ? 'brightness-110' : 'brightness-[0.8]'
+              }`}
             />
-            <span
-              aria-hidden="true"
-              className="absolute inset-1.5 rounded-[18px] bg-gradient-to-br from-transparent via-transparent to-[#070711]/45"
-            />
-          </span>
-        </motion.button>
-      ) : (
-        <div
-          className="relative h-[72px] w-[72px] overflow-hidden rounded-[22px] border border-white/10 bg-[#111623] p-1.5 opacity-70 shadow-[0_12px_32px_rgba(0,0,0,0.45)] xl:h-[88px] xl:w-[88px]"
-          style={{ rotate: `${tilt}deg` }}
+          </motion.button>
+        </motion.div>
+
+        <span
+          aria-hidden="true"
+          className={`absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#050d22]/95 px-3 py-1 text-xs text-white transition-[opacity,translate] duration-300 ${
+            active ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
+          }`}
         >
-          <span className="block h-full w-full overflow-hidden rounded-[16px]">
-            <img
-              src={item.image}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover brightness-[0.62]"
-            />
-          </span>
-        </div>
-      )}
+          {item.label}
+        </span>
+      </div>
     </motion.div>
   );
 }
@@ -210,12 +234,13 @@ const LINE_END_SET = new Set(LINE_BOUNDS.map((b) => b.end));
  * slightly uneven keystrokes, a beat after commas/colons, a pause at the
  * end of each line, and indentation that appears instantly.
  */
-function useTypewriter(active: boolean, instant: boolean) {
+function useTypewriter(active: boolean, instant: boolean, run: number) {
   const [typed, setTyped] = useState(0);
 
   useEffect(() => {
     if (!active || instant) return;
 
+    setTyped(0);
     let count = 0;
     let timer: ReturnType<typeof setTimeout>;
 
@@ -240,7 +265,7 @@ function useTypewriter(active: boolean, instant: boolean) {
 
     timer = setTimeout(step, 650);
     return () => clearTimeout(timer);
-  }, [active, instant]);
+  }, [active, instant, run]);
 
   const shown = instant ? TOTAL : typed;
   return { typed: shown, done: shown >= TOTAL };
@@ -305,23 +330,40 @@ function PixelWord() {
   );
 }
 
-// Halftone dots that fade in toward the lower half of the section.
+// Halftone dots that fade in, then out again before the white blend.
+const DOT_FADE =
+  'linear-gradient(to bottom, transparent 8%, rgba(0,0,0,0.35) 35%, #000 70%, transparent 100%)';
+
 const DOT_FIELD = {
   backgroundImage:
-    'radial-gradient(rgba(100,155,255,0.8) 1.2px, transparent 1.7px)',
+    'radial-gradient(rgba(100,155,255,0.75) 1.2px, transparent 1.7px)',
   backgroundSize: '10px 10px',
-  maskImage:
-    'linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.35) 45%, #000 100%)',
-  WebkitMaskImage:
-    'linear-gradient(to bottom, transparent 18%, rgba(0,0,0,0.35) 45%, #000 100%)',
+  maskImage: DOT_FADE,
+  WebkitMaskImage: DOT_FADE,
 } as const;
+
+// Brighter dots that follow the mouse.
+const SPOT_MASK =
+  'radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 75%)';
+
+const DOT_SPOT = {
+  backgroundImage:
+    'radial-gradient(rgba(190,215,255,0.9) 1.3px, transparent 1.8px)',
+  backgroundSize: '10px 10px',
+  maskImage: SPOT_MASK,
+  WebkitMaskImage: SPOT_MASK,
+} as const;
+
+// Eased colour stops: navy to pure white without a grey, muddy band.
+const WHITE_BLEND =
+  'linear-gradient(to bottom, rgba(7,26,69,0) 0%, #0a2258 14%, #113578 28%, #2454a8 42%, #4f7fce 55%, #88abe6 67%, #bcd1f5 78%, #e2ecfd 88%, #f6f9ff 95%, #ffffff 100%)';
 
 // The planet-like dome whose lit crown peeks out above the window.
 const DOME = {
   background:
     'radial-gradient(ellipse 20% 11% at 50% 0%, #d4fdff 0%, #c2f6ff 45%, rgba(110,170,255,0.75) 70%, transparent 100%), radial-gradient(ellipse 48% 30% at 50% 0%, rgba(48,112,230,0.75), transparent 100%), #030a1c',
-  boxShadow:
-    '0 -1px 0 rgba(150,200,255,0.25), 0 0 90px rgba(30,90,210,0.35)',
+  maskImage: 'linear-gradient(to bottom, #000 6%, transparent 25%)',
+  WebkitMaskImage: 'linear-gradient(to bottom, #000 6%, transparent 25%)',
 } as const;
 
 const focusRing =
@@ -336,34 +378,66 @@ const pill =
 
 export function Hero({ onOpenModal }: HeroProps) {
   const reduceMotion = useReducedMotion();
-  const orbitPhase = useMotionValue(0);
-  const orbitAnimation = useRef<AnimationPlaybackControls | null>(null);
 
-  useEffect(() => {
-    if (reduceMotion) return;
-    const controls = animate(orbitPhase, 360, {
-      duration: 160,
-      repeat: Infinity,
-      ease: 'linear',
-    });
-    orbitAnimation.current = controls;
-    return () => {
-      controls.stop();
-      orbitAnimation.current = null;
-    };
-  }, [orbitPhase, reduceMotion]);
+  // The service being pointed at; links the orbit, the list and the prompt.
+  const [active, setActive] = useState<string | null>(null);
+  const activeItem = HERO_SERVICES.find((s) => s.service === active);
+
+  // Orbit: eases to a stop and back instead of freezing instantly.
+  const orbitRef = useRef<HTMLDivElement>(null);
+  const orbitVisible = useInView(orbitRef);
+  const phase = useMotionValue(0);
+  const speed = useRef(0);
+
+  useAnimationFrame((_, delta) => {
+    if (reduceMotion || !orbitVisible) return;
+    const dt = Math.min(delta, 50);
+    const target = active ? 0 : ORBIT_SPEED;
+    speed.current += (target - speed.current) * Math.min(1, dt / 260);
+    phase.set((phase.get() + (speed.current * dt) / 1000) % 360);
+  });
+
+  // The window tilts upright as it scrolls into view.
+  const windowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: windowRef,
+    offset: ['start end', 'start 0.25'],
+  });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.4,
+  });
+  const rotateX = useTransform(progress, [0, 1], [14, 0]);
+  const scale = useTransform(progress, [0, 1], [0.93, 1]);
+
+  // Store the mouse position as CSS variables, so moving it never re-renders.
+  const trackPointer = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   const codeRef = useRef<HTMLPreElement>(null);
   const inView = useInView(codeRef, { once: true, amount: 0.5 });
-  const { typed, done } = useTypewriter(inView, !!reduceMotion);
+  const [run, setRun] = useState(0);
+  const { typed, done } = useTypewriter(inView, !!reduceMotion, run);
   const typing = typed > 0 && !done;
   const blink = !typing && !reduceMotion;
+
+  const rise = (delay: number) => ({
+    initial: reduceMotion ? false : ({ opacity: 0, y: 20 } as const),
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay: reduceMotion ? 0 : delay, ease: EASE },
+  });
 
   return (
     <section
       aria-labelledby="hero-heading"
+      onPointerMove={trackPointer}
       style={{ fontFamily: SANS }}
-      className="hero-dark relative isolate overflow-hidden bg-[#020611] px-4 pt-16 text-white sm:px-6 sm:pt-20 md:pt-24"
+      className="hero-dark group/hero relative isolate overflow-hidden bg-[#020611] px-4 pb-20 pt-16 text-white sm:px-6 sm:pt-20 md:pb-28 md:pt-24"
     >
       {/* Fonts. Move these to your layout / next/font if you prefer. */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -380,103 +454,99 @@ export function Hero({ onOpenModal }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pointer-events-none absolute inset-x-0 bottom-[300px] top-0 -z-20"
         style={DOT_FIELD}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[300px] top-0 -z-20 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100"
+        style={DOT_SPOT}
+      />
+      {/* Blend into the white section that follows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[440px] md:h-[520px]"
+        style={{ background: WHITE_BLEND }}
       />
 
       <div className="mx-auto max-w-[1380px]">
         <div className="relative flex min-h-[470px] items-center justify-center sm:min-h-[500px] lg:min-h-[640px]">
           {/* Orbiting service previews */}
           <div
+            ref={orbitRef}
             role="group"
             aria-label="Featured service images"
-            onPointerEnter={() => orbitAnimation.current?.pause()}
-            onPointerLeave={(event) => {
-              if (!event.currentTarget.matches(':focus-within')) {
-                orbitAnimation.current?.play();
-              }
-            }}
-            onFocus={() => orbitAnimation.current?.pause()}
-            onBlur={(event: FocusEvent<HTMLDivElement>) => {
-              const nextTarget = event.relatedTarget;
-              if (
-                (!(nextTarget instanceof Node) ||
-                  !event.currentTarget.contains(nextTarget)) &&
-                !event.currentTarget.matches(':hover')
-              ) {
-                orbitAnimation.current?.play();
-              }
-            }}
-            className="absolute inset-0 hidden lg:block"
+            className="pointer-events-none absolute inset-0 hidden lg:block"
           >
-            {ORBIT_ITEMS.map((item, index) => {
-              const angle = ORBIT_ANGLES[index];
-              const isInteractive = index % 2 === 0;
-
-              return (
-                <OrbitCard
-                  key={`${item.service}-${index}`}
-                  item={item}
-                  angle={angle}
-                  phase={orbitPhase}
-                  interactive={isInteractive}
-                  reduceMotion={!!reduceMotion}
-                  onSelect={onOpenModal}
-                />
-              );
-            })}
+            {ORBIT_ITEMS.map((item, index) => (
+              <OrbitCard
+                key={`${item.service}-${index}`}
+                item={item}
+                index={index}
+                angle={index * ORBIT_STEP - 90}
+                phase={phase}
+                active={active === item.service}
+                dimmed={active !== null && active !== item.service}
+                focusable={index < HERO_SERVICES.length}
+                reduceMotion={!!reduceMotion}
+                onActive={setActive}
+                onSelect={onOpenModal}
+              />
+            ))}
           </div>
 
           {/* Intro */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="relative z-10 mx-auto max-w-4xl px-2 text-center"
-          >
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-4 py-2 text-[11px] font-medium text-[#d9c8ff] shadow-[0_0_24px_rgba(127,75,255,0.12)]">
-              <Sparkles className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-              Features
-            </span>
-            <h1
+          <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-2 text-center">
+            <motion.h1
+              {...rise(0)}
               id="hero-heading"
-              className="text-balance text-[clamp(2.15rem,6vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#bcd2ff]"
+              className="text-balance text-[clamp(1.9rem,5.2vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#bcd2ff]"
             >
               Digital <CodeTile /> <PixelWord />
               <br />
               built to move you forward
-            </h1>
+            </motion.h1>
 
-            <p className="mx-auto mt-5 max-w-[30rem] text-pretty text-[15px] leading-7 text-[#c3cbdc] sm:text-base">
+            <motion.p
+              {...rise(0.1)}
+              className="mx-auto mt-5 max-w-[30rem] text-pretty text-[15px] leading-7 text-[#c3cbdc] sm:text-base"
+            >
               Less friction. More momentum. EOF IT Solution builds the digital
               experiences that help ambitious brands grow.
-            </p>
+            </motion.p>
 
-            <div
+            <motion.div
+              {...rise(0.2)}
               style={{ fontFamily: MONO }}
               className="mt-7 flex flex-wrap items-center justify-center gap-3"
             >
-              <button
+              <motion.button
                 type="button"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                whileTap={{ scale: 0.96 }}
+                transition={SPRING}
                 onClick={() => onOpenModal()}
-                className={`${pill} bg-[#2569ff] hover:bg-[#3d7bff] ${focusRing}`}
+                className={`pointer-events-auto ${pill} bg-[#2569ff] shadow-[0_8px_28px_rgba(37,105,255,0.4)] hover:bg-[#3d7bff] ${focusRing}`}
               >
                 Start a project
-              </button>
-              <a
+              </motion.button>
+              <motion.a
                 href="#services"
-                className={`${pill} border border-white/80 hover:bg-white/10 ${focusRing}`}
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                whileTap={{ scale: 0.96 }}
+                transition={SPRING}
+                className={`pointer-events-auto ${pill} border border-white/80 hover:bg-white/10 ${focusRing}`}
               >
                 Explore services
-              </a>
-            </div>
-          </motion.div>
+              </motion.a>
+            </motion.div>
+          </div>
         </div>
 
         <div
           role="group"
           aria-label="Browse featured services"
-          className="no-scrollbar -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:hidden"
+          className="no-scrollbar -mx-4 mt-2 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:hidden"
         >
           {HERO_SERVICES.map((item) => (
             <button
@@ -484,7 +554,7 @@ export function Hero({ onOpenModal }: HeroProps) {
               type="button"
               aria-label={`Learn about ${item.service}`}
               onClick={() => onOpenModal(item.service)}
-              className="group relative h-24 w-24 shrink-0 cursor-pointer snap-center overflow-hidden rounded-[22px] border border-white/15 bg-[#111623] p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+              className="group relative h-24 w-24 shrink-0 cursor-pointer snap-start transition-transform active:scale-95 overflow-hidden rounded-[22px] border border-white/15 bg-[#111623] p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
             >
               <img
                 src={item.image}
@@ -502,11 +572,9 @@ export function Hero({ onOpenModal }: HeroProps) {
         </div>
       </div>
 
-      {/* Window: sits flush with the bottom of the section, like the reference */}
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: reduceMotion ? 0 : 0.2, ease: EASE }}
+      {/* Terminal window, floating across the dark-to-white blend */}
+      <div
+        ref={windowRef}
         className="relative mx-auto mt-20 max-w-[1036px] md:mt-24"
       >
         <div
@@ -515,10 +583,23 @@ export function Hero({ onOpenModal }: HeroProps) {
           style={DOME}
         />
 
+      <motion.div
+        style={
+          reduceMotion
+            ? undefined
+            : { rotateX, scale, transformPerspective: 1200 }
+        }
+      >
         <div
           style={{ fontFamily: MONO }}
-          className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[#9dbcff]/30 bg-[#04102a]/55 shadow-[0_0_70px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(200,220,255,0.25)] backdrop-blur-2xl"
+          onPointerMove={trackPointer}
+          className="group/win relative overflow-hidden rounded-[28px] border border-[#9dbcff]/30 bg-[linear-gradient(to_bottom,rgba(4,16,42,0.55),#040d24_45%)] shadow-[0_40px_90px_-20px_rgba(8,30,90,0.55),inset_0_1px_0_rgba(200,220,255,0.25)] backdrop-blur-2xl"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,0%),rgba(120,165,255,0.14),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover/win:opacity-100"
+          />
+
           {/* Soft out-of-focus light inside the glass */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute left-[18%] top-2 h-28 w-80 rounded-full bg-[#3b78e0]/55 blur-3xl" />
@@ -527,18 +608,25 @@ export function Hero({ onOpenModal }: HeroProps) {
           </div>
 
           {/* Title bar */}
-          <div
-            aria-hidden="true"
-            className="relative mx-3 mt-3 flex h-12 items-center gap-2 rounded-full border border-[#9dbcff]/25 bg-[#030a1c]/60 px-5 md:mx-4 md:mt-4"
-          >
-            <span className="h-3.5 w-3.5 rounded-full bg-[#ff5f6d]" />
-            <span className="h-3.5 w-3.5 rounded-full bg-[#ffd15c]" />
-            <span className="h-3.5 w-3.5 rounded-full bg-[#8cf58a]" />
+          <div className="relative mx-3 mt-3 flex h-12 items-center gap-2 rounded-full border border-[#9dbcff]/25 bg-[#030a1c]/60 pl-5 pr-2 md:mx-4 md:mt-4">
+            <span aria-hidden="true" className="h-3.5 w-3.5 rounded-full bg-[#ff5f6d]" />
+            <span aria-hidden="true" className="h-3.5 w-3.5 rounded-full bg-[#ffd15c]" />
+            <span aria-hidden="true" className="h-3.5 w-3.5 rounded-full bg-[#8cf58a]" />
+            {!reduceMotion && (
+              <button
+                type="button"
+                aria-label="Replay code typing"
+                onClick={() => setRun((n) => n + 1)}
+                className="ml-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#929bae] transition-[color,background-color,rotate] duration-300 hover:-rotate-45 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          <div className="relative grid gap-3 px-3 pt-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:px-4">
+          <div className="relative grid gap-3 px-3 pb-3 pt-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:px-4 md:pb-4">
             {/* Code */}
-            <div className="overflow-hidden px-2 py-3 text-left sm:px-3 md:py-4">
+            <div className="flex flex-col overflow-hidden px-2 py-3 text-left sm:px-3 md:py-4">
               <pre
                 ref={codeRef}
                 role="img"
@@ -586,19 +674,53 @@ export function Hero({ onOpenModal }: HeroProps) {
                   })}
                 </code>
               </pre>
+
+              {/* Live prompt: reflects the service being pointed at */}
+              <p
+                aria-hidden="true"
+                className="mt-6 truncate border-t border-white/10 pt-3 text-[11px] text-[#929bae] sm:text-[13px] md:mt-auto"
+              >
+                <span className="text-[#8cf58a]">$ </span>
+                {activeItem ? (
+                  <motion.span
+                    key={activeItem.service}
+                    initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="text-[#d6e2ff]"
+                  >
+                    eof open {slug(activeItem.label)}
+                  </motion.span>
+                ) : (
+                  'select a service to start'
+                )}
+              </p>
             </div>
 
             {/* Services card */}
-            <div className="rounded-t-[22px] border border-b-0 border-[#9dbcff]/20 bg-[#020817]/75 px-5 pb-8 pt-6 text-left sm:px-6">
-              <h2 className="text-[15px] text-[#aab3c5]">Our services</h2>
+            <div className="rounded-[20px] border border-[#9dbcff]/20 bg-[#020817]/75 px-3 pb-4 pt-6 text-left sm:px-4">
+              <h2 className="px-2 text-[15px] text-[#aab3c5]">Our services</h2>
 
-              <ul className="mt-5 space-y-5">
+              <ul className="mt-3 space-y-1">
                 {HERO_SERVICES.map(({ label, service, description }) => (
-                  <li key={label}>
+                  <li key={label} className="relative">
+                    {active === service && (
+                      <motion.span
+                        layoutId="hero-service-highlight"
+                        aria-hidden="true"
+                        transition={reduceMotion ? { duration: 0 } : SPRING}
+                        className="absolute inset-0 rounded-xl border border-blue-300/25 bg-blue-400/10"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() => onOpenModal(service)}
-                      className="group flex w-full cursor-pointer items-start gap-2 rounded-md text-left text-[12.5px] leading-[1.7] text-[#929bae] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
+                      onPointerEnter={(e) =>
+                        e.pointerType === 'mouse' && setActive(service)
+                      }
+                      onPointerLeave={() => setActive(null)}
+                      onFocus={() => setActive(service)}
+                      onBlur={() => setActive(null)}
+                      className="group relative flex w-full cursor-pointer items-start gap-2 rounded-xl px-2 py-2 text-left text-[12.5px] leading-[1.7] text-[#929bae] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
                     >
                       <span className="min-w-0 flex-1">
                         <span aria-hidden="true">&gt;_ </span>
@@ -608,7 +730,7 @@ export function Hero({ onOpenModal }: HeroProps) {
                         {description}
                       </span>
                       <ArrowUpRight
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition-[opacity,translate] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
                         aria-hidden="true"
                       />
                     </button>
@@ -619,6 +741,7 @@ export function Hero({ onOpenModal }: HeroProps) {
           </div>
         </div>
       </motion.div>
+      </div>
     </section>
   );
 }
