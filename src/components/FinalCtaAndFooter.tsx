@@ -216,7 +216,7 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
                     Email our team
                   </span>
                   <span className="mt-0.5 block truncate text-sm font-semibold text-slate-900">
-                    hello@eofitsolution.com
+                    eofitsolution@gmail.com
                   </span>
                 </span>
                 <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-blue-500 transition-transform group-hover:translate-x-1" aria-hidden="true" />

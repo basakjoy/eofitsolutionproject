@@ -99,7 +99,7 @@ const SLIDES: Slide[] = [
 const N = SLIDES.length;
 const STEP_DEG = 38; // angular gap between neighbouring slides
 const PERIOD = N * STEP_DEG; // full wrap length of the carousel
-const AUTOPLAY_MS = 1000;
+const AUTOPLAY_MS = 2000;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 

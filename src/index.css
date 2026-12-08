@@ -269,6 +269,14 @@
   }
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
@@ -283,23 +291,23 @@
   color: #0f172a;
 }
 
-.light-site [class~="text-white"] {
+.light-site [class~="text-white"]:not(.hero-dark):not(.hero-dark *):not(.site-dark-header):not(.site-dark-header *) {
   color: #0f172a !important;
 }
 
-.light-site [class*="text-white/"] {
+.light-site [class*="text-white/"]:not(.hero-dark):not(.hero-dark *):not(.site-dark-header):not(.site-dark-header *) {
   color: #475569 !important;
 }
 
-.light-site [class*="hover:text-white"]:hover {
+.light-site [class*="hover:text-white"]:not(.hero-dark):not(.hero-dark *):not(.site-dark-header):not(.site-dark-header *):hover {
   color: #0f172a !important;
 }
 
-.light-site [class*="border-white/"] {
+.light-site [class*="border-white/"]:not(.hero-dark):not(.hero-dark *):not(.site-dark-header):not(.site-dark-header *) {
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
-.light-site [class*="bg-[#0"] {
+.light-site [class*="bg-[#0"]:not(.hero-dark):not(.hero-dark *):not(.site-dark-header):not(.site-dark-header *) {
   background-color: rgba(255, 255, 255, 0.72) !important;
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
@@ -324,4 +332,29 @@
 .light-site [class*="bg-blue-"][class*="text-white"],
 .light-site [class*="bg-gradient-to-br"][class*="text-white"] {
   color: #ffffff !important;
+}
+
+.light-site .site-dark-header [class~="text-white"],
+.light-site .hero-dark [class~="text-white"] {
+  color: #ffffff !important;
+}
+
+.light-site .site-dark-header [class~="text-white/60"],
+.light-site .hero-dark [class~="text-white/60"] {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.light-site .site-dark-header [class~="text-white/70"],
+.light-site .hero-dark [class~="text-white/70"] {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.light-site .site-dark-header [class~="text-white/80"],
+.light-site .hero-dark [class~="text-white/80"] {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.light-site .site-dark-header [class*="border-white/"],
+.light-site .hero-dark [class*="border-white/"] {
+  border-color: rgba(255, 255, 255, 0.16) !important;
 }

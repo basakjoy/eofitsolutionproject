@@ -89,42 +89,23 @@ export function Navbar({ onOpenModal }: NavbarProps) {
   const pillTarget = hovered ?? activeHref;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+    <header
+      className={`site-dark-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] px-3 pt-1.5 backdrop-blur-xl transition-colors duration-300 sm:px-5 ${
+        scrolled ? 'bg-[#030914]/95 shadow-[0_8px_28px_rgba(0,0,0,0.2)]' : 'bg-[#030914]/85'
+      }`}
+    >
       <motion.div
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: EASE }}
         className="relative mx-auto max-w-[1200px]"
       >
-        {/* Glass bar */}
-        <div
-          className={`relative overflow-hidden rounded-2xl border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-500 md:rounded-full ${
-            scrolled
-              ? 'border-white/15 bg-[#0a0c12]/60 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.03)_inset]'
-              : 'border-white/10 bg-white/[0.05] shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)]'
-          }`}
-        >
-          {/* Glass highlights */}
+        <div className="relative">
           <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.10] via-white/[0.02] to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -left-10 -top-16 h-32 w-56 rounded-full bg-[#0066ff]/20 blur-3xl"
-          />
-
-          <div
-            className={`relative flex items-center justify-between gap-4 px-3 pl-3 pr-3 transition-[height] duration-500 md:pl-3 md:pr-2.5 ${
-              scrolled ? 'h-14' : 'h-16'
-            }`}
+            className="relative flex h-12 items-center justify-between gap-4 px-3 pl-3 pr-3 md:pl-3 md:pr-2.5"
           >
             {/* Brand */}
-            <a href="#" className="group flex items-center gap-3" aria-label="EOF IT Solution home">
+            <a href="#" className="group flex shrink-0 items-center gap-3" aria-label="EOF IT Solution home">
               <motion.div
                 whileHover={reduce ? undefined : { scale: 1.06, rotate: -3 }}
                 whileTap={{ scale: 0.95 }}
@@ -132,14 +113,14 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               >
                 <img src="/logo.jpg" alt="" className="h-full w-full object-contain" />
               </motion.div>
-              <span className="hidden text-sm font-semibold tracking-tight text-white sm:block">
+              <span className="hidden whitespace-nowrap text-sm font-semibold tracking-tight text-white sm:block">
                 EOF <span className="font-normal text-white/60">IT Solution</span>
               </span>
             </a>
 
             {/* Desktop nav */}
             <nav
-              className="hidden items-center gap-1 md:flex"
+              className="hidden shrink-0 items-center gap-0.5 sm:flex lg:gap-1"
               aria-label="Main"
               onMouseLeave={() => setHovered(null)}
             >
@@ -154,7 +135,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                     onFocus={() => setHovered(link.href)}
                     onBlur={() => setHovered(null)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] ${
+                    className={`relative whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] lg:px-4 lg:text-[13px] ${
                       isTarget ? 'text-white' : 'text-white/60'
                     }`}
                   >
@@ -178,19 +159,19 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden items-center md:flex">
+            <div className="hidden shrink-0 items-center sm:flex">
               <motion.button
                 whileHover={reduce ? undefined : { scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenModal()}
-                className="btn-primary group relative inline-flex cursor-pointer items-center gap-1.5 overflow-hidden !rounded-full px-6 py-2.5 text-[13px] font-medium shadow-[0_0_24px_rgba(0,102,255,0.45)]"
+                className="btn-primary group relative inline-flex cursor-pointer items-center gap-1.5 overflow-hidden !rounded-full whitespace-nowrap px-3 py-2 text-[11px] font-medium shadow-[0_0_24px_rgba(0,102,255,0.45)] lg:px-6 lg:py-2.5 lg:text-[13px]"
               >
                 {/* Shine sweep on hover */}
                 <span
                   aria-hidden
                   className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-[400%]"
                 />
-                <span className="relative">Start a Project</span>
+                <span className="relative whitespace-nowrap">Start a Project</span>
                 <ArrowUpRight className="relative h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </motion.button>
             </div>
@@ -198,7 +179,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen((o) => !o)}
-              className="cursor-pointer rounded-full border border-white/10 bg-white/[0.06] p-2.5 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] md:hidden"
+              className="cursor-pointer rounded-full border border-white/10 bg-white/[0.06] p-2.5 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60a5fa] sm:hidden"
               aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
@@ -228,7 +209,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               initial="hidden"
               animate="show"
               exit="exit"
-              className="relative mt-2 overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c12]/70 p-3 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+              className="relative mt-2 overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c12]/70 p-3 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.8)] backdrop-blur-2xl backdrop-saturate-150 sm:hidden"
             >
               <div
                 aria-hidden
