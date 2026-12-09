@@ -9,6 +9,20 @@ import { TrustAndComparison } from './components/TrustAndComparison';
 import { FinalCtaAndFooter } from './components/FinalCtaAndFooter';
 import { ProjectModal } from './components/ProjectModal';
 import { AmbientBackground } from './components/MotionPrimitives';
+import { FAQ_ITEMS } from './data/agencyData';
+
+const faqStructuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
+    },
+  })),
+}).replace(/</g, '\\u003c');
 
 export function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -23,6 +37,10 @@ export function App() {
 
   return (
     <div className="light-site relative min-h-screen bg-white text-slate-900 selection:bg-blue-600/20 selection:text-blue-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: faqStructuredData }}
+      />
       <AmbientBackground />
 
       <div className="relative z-10">
