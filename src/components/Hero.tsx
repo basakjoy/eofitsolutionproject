@@ -439,14 +439,6 @@ export function Hero({ onOpenModal }: HeroProps) {
       style={{ fontFamily: SANS }}
       className="hero-dark group/hero relative isolate overflow-hidden bg-[#020611] px-4 pb-20 pt-16 text-white sm:px-6 sm:pt-20 md:pb-28 md:pt-24"
     >
-      {/* Fonts. Move these to your layout / next/font if you prefer. */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap"
-      />
-
       {/* Backdrop */}
       <div
         aria-hidden="true"
@@ -502,9 +494,10 @@ export function Hero({ onOpenModal }: HeroProps) {
               id="hero-heading"
               className="text-balance text-[clamp(1.9rem,5.2vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.035em] text-[#bcd2ff]"
             >
-              Digital <CodeTile /> <PixelWord />
+              Web, App, Video &amp; Growth <span aria-hidden="true"><CodeTile /></span>
+              <span className="sr-only"><PixelWord /></span>
               <br />
-              built to move you forward
+              Solutions Built to Move Brands Forward
             </motion.h1>
 
             <motion.p

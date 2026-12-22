@@ -5,7 +5,7 @@ import { App } from './App';
 
 const app = (
   <StrictMode>
-    <App />
+    <App pathname={window.location.pathname} />
   </StrictMode>
 );
 const root = document.getElementById('root');

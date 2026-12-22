@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { Check, Minus, Star, ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Check, Minus, Star } from 'lucide-react';
+import { motion } from 'framer-motion';
 import {
   COMPARISON_EOF,
   COMPARISON_TRADITIONAL,
@@ -10,8 +9,6 @@ import {
 import { SpotlightCard } from './MotionPrimitives';
 
 export function TrustAndComparison() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   return (
     <>
       {/* Comparison Section */}
@@ -179,7 +176,6 @@ export function TrustAndComparison() {
 
           <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
               return (
                 <motion.div
                   key={faq.question}
@@ -189,34 +185,12 @@ export function TrustAndComparison() {
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
                   className="py-5"
                 >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg font-medium text-white">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-white/50 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#60a5fa]' : ''
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.24, ease: 'easeOut' }}
-                        className="overflow-hidden"
-                      >
-                        <p className="mt-3 pr-8 text-sm sm:text-base leading-relaxed text-white/60">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <h3 className="text-base sm:text-lg font-medium text-white">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-3 pr-8 text-sm sm:text-base leading-relaxed text-white/60">
+                    {faq.answer}
+                  </p>
                 </motion.div>
               );
             })}

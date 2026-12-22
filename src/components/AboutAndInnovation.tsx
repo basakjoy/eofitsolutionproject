@@ -283,7 +283,7 @@ export function AboutAndInnovation({ onOpenModal }: AboutAndInnovationProps) {
               id="about-heading"
               className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-[44px] md:leading-[1.15]"
             >
-              One cohesive studio for engineering, content, and measurable growth.
+              Web, App, Video, SEO and Marketing in One Integrated Studio
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/65">
               Stop juggling disconnected freelancers. Our engineers, video editors, and growth
@@ -412,7 +412,7 @@ export function AboutAndInnovation({ onOpenModal }: AboutAndInnovationProps) {
                   className="absolute inset-x-0 flex justify-center px-4"
                   style={{ top: cy - radius * 0.38 }}
                 >
-                  <div className="hidden max-w-md md:block" aria-live={paused ? 'polite' : 'off'}>
+                  <div className="max-w-md" aria-live={paused ? 'polite' : 'off'}>
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={slide.label}
@@ -430,25 +430,6 @@ export function AboutAndInnovation({ onOpenModal }: AboutAndInnovationProps) {
                   </div>
                 </div>
               </motion.div>
-
-              {/* Slide text on small screens (no room inside the dome) */}
-              <div
-                className="mx-auto mt-2 min-h-[96px] max-w-md md:hidden"
-                aria-live={paused ? 'polite' : 'off'}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={slide.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <h3 className="text-lg font-semibold text-white">{slide.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/65">{slide.description}</p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
 
               {/* Controls */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

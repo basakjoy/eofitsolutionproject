@@ -81,7 +81,7 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
         >
           <div className="grid gap-12 border-b border-slate-200 pb-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
-              <a href="#" className="inline-flex items-center gap-3 group">
+              <a href="/" className="inline-flex items-center gap-3 group">
                 <motion.div
                   whileHover={{ scale: 1.06, rotate: -2 }}
                   className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-blue-100 bg-white p-1 shadow-sm shadow-blue-900/10"
@@ -150,23 +150,33 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
               </h2>
               <ul className="space-y-3 text-sm text-slate-600">
                 <li>
-                  <a href="#services" className="transition-colors hover:text-blue-600">
+                  <a href="/services/web-development/" className="transition-colors hover:text-blue-600">
                     Web Development
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="transition-colors hover:text-blue-600">
+                  <a href="/services/app-development/" className="transition-colors hover:text-blue-600">
                     App Development
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="transition-colors hover:text-blue-600">
+                  <a href="/services/video-editing/" className="transition-colors hover:text-blue-600">
                     Video Editing
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="transition-colors hover:text-blue-600">
-                    SEO &amp; Marketing
+                  <a href="/services/technical-seo/" className="transition-colors hover:text-blue-600">
+                    Technical SEO
+                  </a>
+                </li>
+                <li>
+                  <a href="/services/digital-marketing/" className="transition-colors hover:text-blue-600">
+                    Digital Marketing
+                  </a>
+                </li>
+                <li>
+                  <a href="/services/ui-ux-design/" className="transition-colors hover:text-blue-600">
+                    UI/UX Design
                   </a>
                 </li>
               </ul>
@@ -205,7 +215,7 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
                 Let&apos;s connect
               </h2>
               <a
-                href="mailto:hello@eofitsolution.com"
+                href="mailto:eofitsolution@gmail.com"
                 className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">

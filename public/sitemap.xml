@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://eofitsolution.com/</loc>
-  </url>
+  <url><loc>https://www.eofitsolution.com/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/web-development/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/app-development/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/video-editing/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/technical-seo/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/digital-marketing/</loc></url>
+  <url><loc>https://www.eofitsolution.com/services/ui-ux-design/</loc></url>
 </urlset>

@@ -16,6 +16,7 @@ import {
   type Variants,
 } from 'framer-motion';
 import { SERVICE_LIST } from '../data/agencyData';
+import { SERVICE_PAGES } from '../data/servicePages';
 import { SpotlightCard, SectionBackground } from './MotionPrimitives';
 
 interface ServicesSectionProps {
@@ -76,7 +77,7 @@ const tagVariants: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
 };
 
-export function ServicesSection({ onOpenModal }: ServicesSectionProps) {
+export function ServicesSection(_props: ServicesSectionProps) {
   const [activeFilter, setActiveFilter] = useState('all');
   const reduce = useReducedMotion();
 
@@ -243,14 +244,21 @@ export function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                         ))}
                       </motion.div>
 
-                      <button
-                        onClick={() => onOpenModal(service.title)}
+                      <a
+                        href={`/services/${SERVICE_PAGES.find((page) => page.slug === (
+                          service.id === 'web-dev' ? 'web-development' :
+                          service.id === 'app-dev' ? 'app-development' :
+                          service.id === 'video-editing' ? 'video-editing' :
+                          service.id === 'seo' ? 'technical-seo' :
+                          service.id === 'digital-marketing' ? 'digital-marketing' :
+                          'ui-ux-design'
+                        ))?.slug}/`}
                         className="group/btn relative inline-flex cursor-pointer items-center gap-1.5 pb-0.5 text-xs font-medium text-[#60a5fa] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa]"
                       >
                         Request {service.title}
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
                         <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 group-hover/btn:scale-x-100" />
-                      </button>
+                      </a>
                     </div>
                   </SpotlightCard>
                 </motion.div>

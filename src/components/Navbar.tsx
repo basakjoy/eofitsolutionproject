@@ -23,6 +23,7 @@ import {
   useReducedMotion,
   type Variants,
 } from 'framer-motion';
+import { SERVICE_PAGES } from '../data/servicePages';
 
 interface NavbarProps {
   onOpenModal: (preselectedService?: string) => void;
@@ -57,7 +58,7 @@ const cta = `group relative inline-flex cursor-pointer items-center justify-cent
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <a
-      href="#"
+      href="/"
       onClick={onClick}
       aria-label="EOF IT Solution home"
       className={`group flex shrink-0 items-center gap-2.5 rounded-full ${focusRing}`}
@@ -326,6 +327,20 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                     </motion.a>
                   );
                 })}
+                <div className="mt-3 border-t border-white/10 pt-4">
+                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Services</p>
+                  {SERVICE_PAGES.map((service) => (
+                    <motion.a
+                      key={service.slug}
+                      variants={itemVariants}
+                      href={`/services/${service.slug}/`}
+                      onClick={close}
+                      className={`flex rounded-xl px-3 py-2.5 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.07] hover:text-white ${focusRing}`}
+                    >
+                      {service.title}
+                    </motion.a>
+                  ))}
+                </div>
               </motion.nav>
 
               <div className="mt-auto pt-6">
