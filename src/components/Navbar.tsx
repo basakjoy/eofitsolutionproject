@@ -255,7 +255,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="absolute inset-0 bg-[#01040d]/65 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#07101f]/70 backdrop-blur-md"
             />
 
             <motion.aside
@@ -275,7 +275,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               onDragEnd={(_, info) => {
                 if (info.offset.x > 90 || info.velocity.x > 500) close();
               }}
-              className="absolute inset-y-0 right-0 flex w-[min(84vw,340px)] flex-col overflow-y-auto overscroll-contain rounded-l-[28px] border-l border-[#9dbcff]/20 bg-[linear-gradient(165deg,#0b1f4d_0%,#050d22_45%,#020611_100%)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 text-white shadow-[-24px_0_60px_rgba(0,0,0,0.5)]"
+              className="absolute inset-y-0 right-0 flex w-[min(84vw,340px)] flex-col overflow-y-auto overscroll-contain rounded-l-[28px] border-l border-[#b5caff]/20 bg-[linear-gradient(165deg,rgba(24,54,105,0.98)_0%,rgba(10,31,67,0.98)_48%,rgba(7,23,48,0.99)_100%)] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 text-white shadow-[-24px_0_60px_rgba(3,10,28,0.58)] backdrop-blur-2xl"
             >
               <div className="flex items-center justify-between">
                 <Brand onClick={close} />
@@ -284,7 +284,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   type="button"
                   onClick={close}
                   aria-label="Close navigation"
-                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.07] transition-transform active:scale-90 ${focusRing}`}
+                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#b5caff]/15 bg-[#c6d6ff]/10 text-[#eaf1ff] transition-[background-color,border-color,transform] active:scale-90 hover:border-[#b5caff]/30 hover:bg-[#c6d6ff]/15 ${focusRing}`}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -308,13 +308,13 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                       aria-current={isActive ? 'true' : undefined}
                       className={`flex items-center gap-3 rounded-2xl border p-2 pr-4 text-base font-medium transition-colors active:bg-white/10 ${focusRing} ${
                         isActive
-                          ? 'border-[#9dbcff]/30 bg-[#3b78ff]/20 text-white'
-                          : 'border-transparent text-white/75'
+                          ? 'border-[#91b9ff]/35 bg-[#3978dc]/18 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                          : 'border-transparent text-[#cad6ec] hover:border-[#b5caff]/10 hover:bg-[#c6d6ff]/[0.06]'
                       }`}
                     >
                       <span
                         className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                          isActive ? 'bg-[#2569ff]' : 'bg-white/[0.07]'
+                          isActive ? 'bg-[#3978dc] text-white shadow-[0_6px_16px_rgba(57,120,220,0.28)]' : 'bg-[#c6d6ff]/10 text-[#b9c8e4]'
                         }`}
                       >
                         <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -328,14 +328,14 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                   );
                 })}
                 <div className="mt-3 border-t border-white/10 pt-4">
-                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/45">Services</p>
+                  <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#9fb1d2]">Services</p>
                   {SERVICE_PAGES.map((service) => (
                     <motion.a
                       key={service.slug}
                       variants={itemVariants}
                       href={`/services/${service.slug}/`}
                       onClick={close}
-                      className={`flex rounded-xl px-3 py-2.5 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.07] hover:text-white ${focusRing}`}
+                      className={`flex rounded-xl px-3 py-2.5 text-sm font-medium text-[#cad6ec] transition-colors hover:bg-[#c6d6ff]/10 hover:text-white ${focusRing}`}
                     >
                       {service.title}
                     </motion.a>
@@ -344,8 +344,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               </motion.nav>
 
               <div className="mt-auto pt-6">
-                <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-4">
-                  <p className="text-sm leading-6 text-white/70">
+                <div className="rounded-3xl border border-[#b5caff]/15 bg-[linear-gradient(135deg,rgba(198,214,255,0.09),rgba(198,214,255,0.04))] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  <p className="text-sm leading-6 text-[#cad6ec]">
                     Have an idea? Let’s build it together.
                   </p>
                   <button
