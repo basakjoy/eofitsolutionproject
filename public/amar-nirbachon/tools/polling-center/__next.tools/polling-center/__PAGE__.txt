@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js"
+3:I[3470,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+16:"ViewportBoundary"
+17:I[97367,["$2"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"$Sreact.suspense"
+:HL["/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","style"]
+8:X
+b:X
+b:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"w s","children":[["$","h1",null,{"className":"page-title","children":"ভোটকেন্দ্র খুঁজুন"}],["$","p",null,{"className":"sub","children":"ভোটারের কেন্দ্র জানার সরকারি পথ ও প্রার্থীর জন্য ওয়ার্ডভিত্তিক কেন্দ্র-কার্ড।"}],["$","div",null,{"className":"box","style":{"marginBottom":28},"children":[["$","h3",null,{"children":"ভোটার নিজে যেভাবে জানবেন"}],["$","ul",null,{"children":[["$","li",null,{"children":["ইসির ওয়েবসাইটের ভোটকেন্দ্র অনুসন্ধান। ",["$","a",null,{"href":"https://ecs.gov.bd","target":"_blank","rel":"noopener noreferrer","style":{"color":"var(--green)"},"children":"ecs.gov.bd"}]]}],["$","li",null,{"children":"ইউনিয়ন পরিষদের নির্বাচন কর্মকর্তা (ইউএনও/রিটার্নিং অফিসার) কার্যালয়ে খোঁজ।"}],["$","li",null,{"children":["গত জাতীয় নির্বাচনে ছিল ১০৫ হটলাইন, SMS (",["$","code",null,{"children":"PC NID"}]," লিখে ১০৫-এ) ও Smart Election Management BD অ্যাপ। ইউপি নির্বাচনে এগুলো চালু আছে কি না ইসি থেকে নিশ্চিত করুন।"]}]]}],"$Lf"]}],"$L10","$L11","$L12"]}],["$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$8"}}]]
+c:[["children",{"s":"polling-center","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","precedence":"next"}],["$","script","script-0",{"src":"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js","async":true}]],["$","html",null,{"lang":"bn","children":["$","body",null,{"children":[["$","$L3",null,{}],["$","main",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"ft","children":["$","div",null,{"className":"w","children":[["$","div",null,{"className":"ft-grid","children":[["$","div",null,{"className":"ft-about","children":[["$","$L6",null,{"href":"/","className":"ft-brand-link","aria-label":"EOF IT Solution","children":[["$","span",null,{"className":"logo","children":"EOF"}],["$","span",null,{"children":"EOF IT Solution"}]]}],["$","p",null,{"className":"ft-desc","children":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা—নির্বাচনী আচরণবিধি মেনে।"}]]}],["$","div",null,{"className":"ft-col","children":[["$","h3",null,{"children":"দ্রুত লিংক"}],["$","ul",null,{"children":[[["$","li","/",{"children":["$","$L6",null,{"href":"/","children":"হোম"}]}],["$","li","/#services",{"children":["$","$L6",null,{"href":"/#services","children":"সেবা"}]}],["$","li","/#packages",{"children":["$","$L6",null,{"href":"/#packages","children":"প্যাকেজ"}]}],["$","li","/rules",{"children":["$","$L6",null,{"href":"/rules","children":"আচরণবিধি"}]}],["$","li","/tools",{"children":["$","$L6",null,{"href":"/tools","children":"টুলস"}]}]],["$","li",null,{"children":["$","$L6",null,{"href":"/order","children":"অর্ডার করুন"}]}]]}]]}],["$","div",null,{"className":"ft-col ft-contact","children":[["$","h3",null,{"children":"সরাসরি যোগাযোগ"}],["$","p",null,{"className":"num","children":"+880 1759-189951"}],["$","div",null,{"className":"row","children":[["$","a",null,{"className":"btn","href":"tel:+8801759189951","children":"কল করুন"}],["$","a",null,{"className":"btn","href":"https://wa.me/8801759189951","target":"_blank","rel":"noopener noreferrer","children":"WhatsApp"}]]}]]}]]}],["$","small",null,{"children":["© ","EOF IT Solution","। আমরা জয়ের নিশ্চয়তা দিই না। প্রচার হবে নির্বাচনী বিধি মেনে। বিজ্ঞাপনের চরিত্রগুলো কাল্পনিক।"]}]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ভোটকেন্দ্র খুঁজুন | EOF IT Solution"}],["$","meta","1",{"name":"description","content":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা। বিধি মেনে প্রচার।"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$8"}},"u":"$@1c","b":"jVhWtJsdPEiBWzryoAHyd"}
+1d:"/amar-nirbachon/_next/static/chunks/1qzxc5n3o3o1e.js"
+1e:I[76843,["$2","$1d"],"default"]
+1f:I[97367,["$2"],"OutletBoundary"]
+f:["$","p",null,{"className":"note","children":"আমরা ভোটারের এনআইডি বা মোবাইল নম্বর সংগ্রহ করি না। বিধি ১৯ অনুযায়ী তা নিষিদ্ধ। তাই এই সাইটে কেন্দ্রের ডেটাবেস বা এনআইডি অনুসন্ধান নেই।"}]
+10:["$","h2",null,{"children":"ওয়ার্ডভিত্তিক কেন্দ্র-কার্ড"}]
+11:["$","p",null,{"className":"sub","children":"নিজের ইউনিয়নের কেন্দ্রগুলো লিখে ভোটারদের জন্য পোস্টের ছবি বানান।"}]
+12:["$","$L1e",null,{}]
+13:["$","script","script-0",{"src":"/amar-nirbachon/_next/static/chunks/1qzxc5n3o3o1e.js","async":true}]
+14:["$","$L1f",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@20"}]}]
+8:300
+20:null
+1c:true
+8:C
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

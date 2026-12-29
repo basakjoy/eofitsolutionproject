@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js"
+3:I[3470,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+27:"ViewportBoundary"
+28:I[97367,["$2"],"$27"]
+29:"MetadataBoundary"
+2a:I[97367,["$2"],"$29"]
+2b:"$Sreact.suspense"
+:HL["/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","style"]
+:HL["/symbols/1f4bb.svg","image"]
+:HL["/symbols/1f34c.svg","image"]
+8:X
+b:X
+b:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"w s","children":[["$","h1",null,{"className":"page-title","children":"ইউপি নির্বাচনের ৪২টি প্রতীক"}],["$","p",null,{"className":"sub","children":["ইসির চূড়ান্ত প্রতীক তালিকা। ","প্রতীকের ছবিগুলো নমুনা (Twemoji)। কিছু প্রতীকের মিল নেই বলে নাম লেখা দেখানো হয়। চূড়ান্ত ছাপার আগে ইসির সরকারি প্রতীক-চিত্রের সাথে মিলিয়ে নিন।"]}],[["$","div","chairman",{"style":{"marginBottom":30},"children":[["$","h2",null,{"style":{"fontSize":24},"children":["চেয়ারম্যান"," (",20,"টি)"]}],["$","div",null,{"className":"symgrid","children":[["$","div","chairman-কম্পিউটার",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f4bb.svg","alt":""}]}],["$","b",null,{"children":"কম্পিউটার"}]]}],["$","div","chairman-কলার ছড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f34c.svg","alt":""}]}],["$","b",null,{"children":"কলার ছড়ি"}]]}],["$","div","chairman-ঘণ্টা",{"className":"symcard","children":["$Lf","$L10"]}],"$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21"]}]]}],"$L22","$L23"],"$L24"]}],null,"$L25"]}],"p":"$@26","v":null,"s":"$8"}}]]
+c:[["children",{"s":"symbols","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","precedence":"next"}],["$","script","script-0",{"src":"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js","async":true}]],["$","html",null,{"lang":"bn","children":["$","body",null,{"children":[["$","$L3",null,{}],["$","main",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"ft","children":["$","div",null,{"className":"w","children":[["$","div",null,{"className":"ft-grid","children":[["$","div",null,{"className":"ft-about","children":[["$","$L6",null,{"href":"/","className":"ft-brand-link","aria-label":"EOF IT Solution","children":[["$","span",null,{"className":"logo","children":"EOF"}],["$","span",null,{"children":"EOF IT Solution"}]]}],["$","p",null,{"className":"ft-desc","children":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা—নির্বাচনী আচরণবিধি মেনে।"}]]}],["$","div",null,{"className":"ft-col","children":[["$","h3",null,{"children":"দ্রুত লিংক"}],["$","ul",null,{"children":[[["$","li","/",{"children":["$","$L6",null,{"href":"/","children":"হোম"}]}],["$","li","/#services",{"children":["$","$L6",null,{"href":"/#services","children":"সেবা"}]}],["$","li","/#packages",{"children":["$","$L6",null,{"href":"/#packages","children":"প্যাকেজ"}]}],["$","li","/rules",{"children":["$","$L6",null,{"href":"/rules","children":"আচরণবিধি"}]}],["$","li","/tools",{"children":["$","$L6",null,{"href":"/tools","children":"টুলস"}]}]],["$","li",null,{"children":["$","$L6",null,{"href":"/order","children":"অর্ডার করুন"}]}]]}]]}],["$","div",null,{"className":"ft-col ft-contact","children":[["$","h3",null,{"children":"সরাসরি যোগাযোগ"}],["$","p",null,{"className":"num","children":"+880 1759-189951"}],["$","div",null,{"className":"row","children":[["$","a",null,{"className":"btn","href":"tel:+8801759189951","children":"কল করুন"}],["$","a",null,{"className":"btn","href":"https://wa.me/8801759189951","target":"_blank","rel":"noopener noreferrer","children":"WhatsApp"}]]}]]}]]}],["$","small",null,{"children":["© ","EOF IT Solution","। আমরা জয়ের নিশ্চয়তা দিই না। প্রচার হবে নির্বাচনী বিধি মেনে। বিজ্ঞাপনের চরিত্রগুলো কাল্পনিক।"]}]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"প্রতীক তালিকা | EOF IT Solution"}],["$","meta","1",{"name":"description","content":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা। বিধি মেনে প্রচার।"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2c","v":null,"s":"$8"}},"u":"$@2d","b":"jVhWtJsdPEiBWzryoAHyd"}
+2e:I[97367,["$2"],"OutletBoundary"]
+:HL["/symbols/1f514.svg","image"]
+:HL["/symbols/1f434.svg","image"]
+:HL["/symbols/1f990.svg","image"]
+:HL["/symbols/23f0.svg","image"]
+:HL["/symbols/260e.svg","image"]
+:HL["/symbols/1f3e2.svg","image"]
+:HL["/symbols/1f68c.svg","image"]
+:HL["/symbols/1f473.svg","image"]
+:HL["/symbols/1f6fa.svg","image"]
+:HL["/symbols/1f99a.svg","image"]
+:HL["/symbols/1f4f1.svg","image"]
+:HL["/symbols/1f3cd.svg","image"]
+:HL["/symbols/1f682.svg","image"]
+:HL["/symbols/1f6cb.svg","image"]
+:HL["/symbols/1f986.svg","image"]
+:HL["/symbols/1f42a.svg","image"]
+:HL["/symbols/2615.svg","image"]
+:HL["/symbols/1fa81.svg","image"]
+:HL["/symbols/1f6a2.svg","image"]
+:HL["/symbols/1f526.svg","image"]
+:HL["/symbols/1f69c.svg","image"]
+:HL["/symbols/1f512.svg","image"]
+:HL["/symbols/26bd.svg","image"]
+:HL["/symbols/1f4a1.svg","image"]
+:HL["/symbols/1f413.svg","image"]
+:HL["/symbols/1f3fa.svg","image"]
+:HL["/symbols/1f34e.svg","image"]
+:HL["/symbols/1f3a4.svg","image"]
+:HL["/symbols/1f33b.svg","image"]
+:HL["/symbols/1f98c.svg","image"]
+:HL["/symbols/1f681.svg","image"]
+f:["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f514.svg","alt":""}]}]
+10:["$","b",null,{"children":"ঘণ্টা"}]
+11:["$","div","chairman-ঘোড়া",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f434.svg","alt":""}]}],["$","b",null,{"children":"ঘোড়া"}]]}]
+12:["$","div","chairman-চিংড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f990.svg","alt":""}]}],["$","b",null,{"children":"চিংড়ি"}]]}]
+13:["$","div","chairman-জগ",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"জগ"}]]}]
+14:["$","div","chairman-টেবিল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"টেবিল"}]]}]
+15:["$","div","chairman-টেবিল ঘড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/23f0.svg","alt":""}]}],["$","b",null,{"children":"টেবিল ঘড়ি"}]]}]
+16:["$","div","chairman-টেলিফোন",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/260e.svg","alt":""}]}],["$","b",null,{"children":"টেলিফোন"}]]}]
+17:["$","div","chairman-দালান",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f3e2.svg","alt":""}]}],["$","b",null,{"children":"দালান"}]]}]
+18:["$","div","chairman-দোতলা বাস",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f68c.svg","alt":""}]}],["$","b",null,{"children":"দোতলা বাস"}]]}]
+19:["$","div","chairman-পাগড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f473.svg","alt":""}]}],["$","b",null,{"children":"পাগড়ি"}]]}]
+1a:["$","div","chairman-বেবি ট্যাক্সি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f6fa.svg","alt":""}]}],["$","b",null,{"children":"বেবি ট্যাক্সি"}]]}]
+1b:["$","div","chairman-ময়ূর",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f99a.svg","alt":""}]}],["$","b",null,{"children":"ময়ূর"}]]}]
+1c:["$","div","chairman-মোবাইল ফোন",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f4f1.svg","alt":""}]}],["$","b",null,{"children":"মোবাইল ফোন"}]]}]
+1d:["$","div","chairman-মোটরসাইকেল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f3cd.svg","alt":""}]}],["$","b",null,{"children":"মোটরসাইকেল"}]]}]
+1e:["$","div","chairman-মোড়া",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"মোড়া"}]]}]
+1f:["$","div","chairman-রেল ইঞ্জিন",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f682.svg","alt":""}]}],["$","b",null,{"children":"রেল ইঞ্জিন"}]]}]
+20:["$","div","chairman-সোফা",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f6cb.svg","alt":""}]}],["$","b",null,{"children":"সোফা"}]]}]
+21:["$","div","chairman-হাঁস",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f986.svg","alt":""}]}],["$","b",null,{"children":"হাঁস"}]]}]
+22:["$","div","member",{"style":{"marginBottom":30},"children":[["$","h2",null,{"style":{"fontSize":24},"children":["সাধারণ সদস্য"," (",12,"টি)"]}],["$","div",null,{"className":"symgrid","children":[["$","div","member-উট",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f42a.svg","alt":""}]}],["$","b",null,{"children":"উট"}]]}],["$","div","member-কাপ-পিরিচ",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/2615.svg","alt":""}]}],["$","b",null,{"children":"কাপ-পিরিচ"}]]}],["$","div","member-ঘুড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1fa81.svg","alt":""}]}],["$","b",null,{"children":"ঘুড়ি"}]]}],["$","div","member-জাহাজ",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f6a2.svg","alt":""}]}],["$","b",null,{"children":"জাহাজ"}]]}],["$","div","member-টর্চলাইট",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f526.svg","alt":""}]}],["$","b",null,{"children":"টর্চলাইট"}]]}],["$","div","member-টিউবওয়েল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"টিউবওয়েল"}]]}],["$","div","member-ট্রাক্টর",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f69c.svg","alt":""}]}],["$","b",null,{"children":"ট্রাক্টর"}]]}],["$","div","member-তালা",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f512.svg","alt":""}]}],["$","b",null,{"children":"তালা"}]]}],["$","div","member-ফুটবল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/26bd.svg","alt":""}]}],["$","b",null,{"children":"ফুটবল"}]]}],["$","div","member-বৈদ্যুতিক পাখা",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"বৈদ্যুতিক পাখা"}]]}],["$","div","member-বৈদ্যুতিক বাল্ব",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f4a1.svg","alt":""}]}],["$","b",null,{"children":"বৈদ্যুতিক বাল্ব"}]]}],["$","div","member-মোরগ",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f413.svg","alt":""}]}],["$","b",null,{"children":"মোরগ"}]]}]]}]]}]
+23:["$","div","reserved",{"style":{"marginBottom":30},"children":[["$","h2",null,{"style":{"fontSize":24},"children":["সংরক্ষিত আসনের সদস্য"," (",10,"টি)"]}],["$","div",null,{"className":"symgrid","children":[["$","div","reserved-আলমারি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"আলমারি"}]]}],["$","div","reserved-কলস",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f3fa.svg","alt":""}]}],["$","b",null,{"children":"কলস"}]]}],["$","div","reserved-ড্রেসিং টেবিল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"ড্রেসিং টেবিল"}]]}],["$","div","reserved-পালকি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"পালকি"}]]}],["$","div","reserved-ফলের ঝুড়ি",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f34e.svg","alt":""}]}],["$","b",null,{"children":"ফলের ঝুড়ি"}]]}],["$","div","reserved-মাইক",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f3a4.svg","alt":""}]}],["$","b",null,{"children":"মাইক"}]]}],["$","div","reserved-সেলাই মেশিন",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":"—"}],["$","b",null,{"children":"সেলাই মেশিন"}]]}],["$","div","reserved-সূর্যমুখী ফুল",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f33b.svg","alt":""}]}],["$","b",null,{"children":"সূর্যমুখী ফুল"}]]}],["$","div","reserved-হরিণ",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f98c.svg","alt":""}]}],["$","b",null,{"children":"হরিণ"}]]}],["$","div","reserved-হেলিকপ্টার",{"className":"symcard","children":[["$","div",null,{"className":"ic","children":["$","img",null,{"src":"/symbols/1f681.svg","alt":""}]}],["$","b",null,{"children":"হেলিকপ্টার"}]]}]]}]]}]
+24:["$","p",null,{"className":"note","children":["ছবি: Twemoji (",["$","a",null,{"href":"https://github.com/jdecked/twemoji","target":"_blank","rel":"noopener noreferrer","children":"jdecked/twemoji"}],"), CC-BY 4.0।"]}]
+25:["$","$L2e",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+8:300
+2f:null
+2d:true
+8:C
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+2c:"$undefined"
+26:"$undefined"

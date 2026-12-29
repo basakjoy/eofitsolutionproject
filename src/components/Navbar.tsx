@@ -12,6 +12,7 @@ import {
   MessageCircle,
   Route,
   Star,
+  Vote,
   X,
 } from 'lucide-react';
 import {
@@ -203,6 +204,25 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                 </a>
               );
             })}
+            <a
+              href="/amar-nirbachon/"
+              onMouseEnter={() => setHovered('/amar-nirbachon/')}
+              onFocus={() => setHovered('/amar-nirbachon/')}
+              onBlur={() => setHovered(null)}
+              className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors lg:px-4 ${focusRing} ${
+                pillTarget === '/amar-nirbachon/' ? 'text-white' : 'text-[#8fb4ff] hover:text-white'
+              }`}
+            >
+              {pillTarget === '/amar-nirbachon/' && (
+                <motion.span
+                  layoutId="nav-glass-pill"
+                  transition={reduce ? { duration: 0 } : SPRING}
+                  className="absolute inset-0 rounded-full border border-[#9dbcff]/20 bg-[#3b78ff]/20"
+                />
+              )}
+              <Vote className="relative h-3.5 w-3.5" aria-hidden="true" />
+              <span className="relative">আমার নির্বাচন</span>
+            </a>
           </nav>
 
           <div className="hidden shrink-0 md:block">
@@ -327,6 +347,18 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                     </motion.a>
                   );
                 })}
+                <motion.a
+                  variants={itemVariants}
+                  href="/amar-nirbachon/"
+                  onClick={close}
+                  className={`flex items-center gap-3 rounded-2xl border border-[#91b9ff]/30 bg-[#3978dc]/15 p-2 pr-4 text-base font-medium text-white transition-colors hover:bg-[#3978dc]/25 ${focusRing}`}
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3978dc] text-white shadow-[0_6px_16px_rgba(57,120,220,0.28)]">
+                    <Vote className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <span className="flex-1">আমার নির্বাচন</span>
+                  <ArrowUpRight className="h-4 w-4 text-white/60" aria-hidden="true" />
+                </motion.a>
                 <div className="mt-3 border-t border-white/10 pt-4">
                   <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#9fb1d2]">Services</p>
                   {SERVICE_PAGES.map((service) => (

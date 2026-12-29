@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js"
+3:I[3470,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+f:"/amar-nirbachon/_next/static/chunks/26u_za2gw5o1c.js"
+10:I[44936,["$2","$f"],"default"]
+11:I[97367,["$2"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$2"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$2"],"$17"]
+:HL["/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","style"]
+8:X
+b:X
+b:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"w s","children":[["$","div",null,{"className":"noprint","children":[["$","h1",null,{"className":"page-title","children":"ভোটার স্লিপ জেনারেটর"}],["$","p",null,{"className":"sub","children":"৫×৩ ইঞ্চি স্লিপ। এক এক করে ভোটারের নাম বসিয়ে প্রিন্ট করা যায়।"}]]}],["$","$L10",null,{}]]}],[["$","script","script-0",{"src":"/amar-nirbachon/_next/static/chunks/26u_za2gw5o1c.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$8"}}]]
+c:[["children",{"s":"voter-slip","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@d","v":"$b","s":"$8"},"c":"$Qe"}]]
+9:[["children",{"s":"tools","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/amar-nirbachon/_next/static/chunks/1en2urys098y1.css","precedence":"next"}],["$","script","script-0",{"src":"/amar-nirbachon/_next/static/chunks/2kco9vpqzx8g1.js","async":true}]],["$","html",null,{"lang":"bn","children":["$","body",null,{"children":[["$","$L3",null,{}],["$","main",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"className":"ft","children":["$","div",null,{"className":"w","children":[["$","div",null,{"className":"ft-grid","children":[["$","div",null,{"className":"ft-about","children":[["$","$L6",null,{"href":"/","className":"ft-brand-link","aria-label":"EOF IT Solution","children":[["$","span",null,{"className":"logo","children":"EOF"}],["$","span",null,{"children":"EOF IT Solution"}]]}],["$","p",null,{"className":"ft-desc","children":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা—নির্বাচনী আচরণবিধি মেনে।"}]]}],["$","div",null,{"className":"ft-col","children":[["$","h3",null,{"children":"দ্রুত লিংক"}],["$","ul",null,{"children":[[["$","li","/",{"children":["$","$L6",null,{"href":"/","children":"হোম"}]}],["$","li","/#services",{"children":["$","$L6",null,{"href":"/#services","children":"সেবা"}]}],["$","li","/#packages",{"children":["$","$L6",null,{"href":"/#packages","children":"প্যাকেজ"}]}],["$","li","/rules",{"children":["$","$L6",null,{"href":"/rules","children":"আচরণবিধি"}]}],["$","li","/tools",{"children":["$","$L6",null,{"href":"/tools","children":"টুলস"}]}]],["$","li",null,{"children":["$","$L6",null,{"href":"/order","children":"অর্ডার করুন"}]}]]}]]}],["$","div",null,{"className":"ft-col ft-contact","children":[["$","h3",null,{"children":"সরাসরি যোগাযোগ"}],["$","p",null,{"className":"num","children":"+880 1759-189951"}],["$","div",null,{"className":"row","children":[["$","a",null,{"className":"btn","href":"tel:+8801759189951","children":"কল করুন"}],["$","a",null,{"className":"btn","href":"https://wa.me/8801759189951","target":"_blank","rel":"noopener noreferrer","children":"WhatsApp"}]]}]]}]]}],["$","small",null,{"children":["© ","EOF IT Solution","। আমরা জয়ের নিশ্চয়তা দিই না। প্রচার হবে নির্বাচনী বিধি মেনে। বিজ্ঞাপনের চরিত্রগুলো কাল্পনিক।"]}]]}]}]]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ভোটার স্লিপ | EOF IT Solution"}],["$","meta","1",{"name":"description","content":"ইউনিয়ন ও উপজেলা পরিষদ প্রার্থীদের জন্য ভিডিও, ডিজাইন, ফেসবুক পেজ ও বিজ্ঞাপন সেবা। বিধি মেনে প্রচার।"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$8"}},"u":"$@1a","b":"jVhWtJsdPEiBWzryoAHyd"}
+13:null
+8:300
+1a:true
+8:C
+d:"$undefined"
+a:"$undefined"
+7:"$undefined"
+19:"$undefined"
+14:"$undefined"
